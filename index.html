@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawMatch — Znajdź swojego przyjaciela</title>
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Emergency hotline top bar -->
+  <div class="emergency-bar" role="region" aria-label="Numer alarmowy">
+    <div class="container emergency-bar__inner">
+      <span class="emergency-bar__label">Zwierzę w niebezpieczeństwie? Zadzwoń od razu:</span>
+      <a href="tel:124299241" class="emergency-bar__phone">12 429 92 41</a>
+      <span class="emergency-bar__hours">czynne całą dobę</span>
+    </div>
+  </div>
+
+  <!-- Main header and navigation -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="logo" aria-label="PawMatch strona główna">
+        <span class="logo__mark" aria-hidden="true"></span>
+        <span class="logo__text">Paw <strong>Match</strong></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Nawigacja główna">
+        <ul class="main-nav__list">
+          <li><a href="adopt.html" class="main-nav__link">Zwierzaki do adopcji</a></li>
+          <li><a href="#match-quiz" class="main-nav__link" data-action="quiz">Dopasuj zwierzaka (Match)</a></li>
+          <li><a href="#care" class="main-nav__link" data-action="info">Opieka nad zwierzętami</a></li>
+          <li><a href="#volunteer" class="main-nav__link" data-action="volunteer">Dołącz do grona</a></li>
+          <li><a href="#donate" class="main-nav__link" data-action="donate">Darowizna</a></li>
+          <li><a href="#contact" class="main-nav__link" data-action="info">Kontakt</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="btn btn--danger" id="report-found-btn">
+        Zgłoś znalezione zwierzę
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero banner -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero__box">
+          <div class="hero__content">
+            <h1 id="hero-title" class="hero__title">Znajdź swojego przyjaciela</h1>
+            <p class="hero__subtitle">
+              Setki psów i kotów czekają na dom. Odpowiedz na kilka pytań, a pomożemy Ci znaleźć idealną parę.
+            </p>
+            <div class="hero__actions">
+              <a href="adopt.html" class="btn btn--primary">Przeglądaj zwierzaki</a>
+              <button type="button" class="btn btn--outline-primary" id="start-quiz-btn">
+                Rozpocznij quiz dopasowania (Match)
+              </button>
+            </div>
+          </div>
+
+          <!-- Decorative paw and circles artwork -->
+          <div class="hero__visual" aria-hidden="true">
+            <span class="hero__circle hero__circle--light"></span>
+            <span class="hero__circle hero__circle--bright"></span>
+            <span class="hero__circle hero__circle--warm"></span>
+            <svg class="hero__paw" viewBox="0 0 120 120" fill="currentColor">
+              <ellipse cx="32" cy="36" rx="11" ry="15" transform="rotate(-15 32 36)" />
+              <ellipse cx="55" cy="24" rx="11" ry="15" transform="rotate(-5 55 24)" />
+              <ellipse cx="80" cy="27" rx="11" ry="15" transform="rotate(10 80 27)" />
+              <ellipse cx="98" cy="44" rx="10" ry="14" transform="rotate(22 98 44)" />
+              <path d="M60 52 C40 52 28 68 31 85 C33 96 44 100 60 97 C76 100 87 96 89 85 C92 68 80 52 60 52 Z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom section: Featured animals and quick actions -->
+    <section class="home-bottom" aria-label="Polecane zwierzaki i szybkie akcje">
+      <div class="container home-bottom__grid">
+        <!-- Left column: Featured animals -->
+        <div class="featured-section">
+          <div class="section-header">
+            <h2 class="section-title">Polecane zwierzaki</h2>
+            <a href="adopt.html" class="section-link">Zobacz wszystkie</a>
+          </div>
+
+          <div class="featured-grid" id="featured-animals-grid">
+            <!-- Cards are rendered dynamically from js/main.js -->
+          </div>
+        </div>
+
+        <!-- Right column: Quick actions -->
+        <aside class="quick-actions" aria-labelledby="quick-actions-title">
+          <h2 id="quick-actions-title" class="section-title">Szybkie akcje</h2>
+
+          <div class="quick-actions__list">
+            <button type="button" class="action-card" data-quick="volunteer">
+              <span class="action-card__badge action-card__badge--green">W</span>
+              <span class="action-card__body">
+                <strong class="action-card__title">Dołącz do grona</strong>
+                <span class="action-card__desc">Spacery, opieka, transport</span>
+              </span>
+            </button>
+
+            <button type="button" class="action-card" data-quick="donate">
+              <span class="action-card__badge action-card__badge--red">D</span>
+              <span class="action-card__body">
+                <strong class="action-card__title">Przekaż darowiznę</strong>
+                <span class="action-card__desc">Karma, leczenie, schronienie</span>
+              </span>
+            </button>
+
+            <button type="button" class="action-card" data-quick="shelters">
+              <span class="action-card__badge action-card__badge--yellow">S</span>
+              <span class="action-card__body">
+                <strong class="action-card__title">Inne schroniska</strong>
+                <span class="action-card__desc">Znajdź pomoc w okolicy</span>
+              </span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
