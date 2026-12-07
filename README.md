@@ -21,7 +21,7 @@ PawMatch/
     ├── icons/          # SVG icons and UI graphics
     └── images/         # Pet photos and static placeholders
 
-
+```
 ## Styling & Architecture Conventions
 1. CSS Load Order
 Every HTML page must load stylesheets in the following strict order inside <head>:
