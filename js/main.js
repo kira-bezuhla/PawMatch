@@ -17,14 +17,14 @@ function renderFeaturedAnimals() {
     .map(
       (animal) => `
       <article class="animal-card" data-animal-id="${animal.id}">
-        <div class="animal-card__banner animal-card__banner--${animal.theme}">
+        <a href="${ROUTES.animal}?animal=${animal.id}" class="animal-card__banner animal-card__banner--${animal.theme}">
           ${animal.name}
-        </div>
+        </a>
         <div class="animal-card__body">
           <h3 class="animal-card__name">${animal.name}</h3>
           <div class="animal-card__footer">
             <span class="animal-card__meta">${animal.shortMeta}</span>
-            <a href="${ROUTES.adopt}?animal=${encodeURIComponent(animal.id)}" class="btn btn--chip">
+            <a href="${ROUTES.animal}?animal=${encodeURIComponent(animal.id)}" class="btn btn--chip">
               Więcej
             </a>
           </div>
