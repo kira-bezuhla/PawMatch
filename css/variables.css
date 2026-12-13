@@ -50,3 +50,7 @@
   --shadow-card-hover: 0 8px 20px rgba(0, 0, 0, 0.08);
   --transition-fast: 0.18s ease;
 }
+:root {
+  --color-info-soft: #eff5ff;
+  --color-info-border: #c4d9fc;
+}
