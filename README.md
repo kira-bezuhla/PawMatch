@@ -1,6 +1,6 @@
 # PawMatch — Interactive Web Prototype
 
-Interactive front-end prototype for **PawMatch**, an animal shelter and pet adoption platform. Built with vanilla HTML, CSS, and JavaScript based on Miro wireframes to validate user flows, layout structure, and basic interactivity without a backend.
+Interactive front-end prototype for **PawMatch**, an animal shelter and pet adoption platform. Built with vanilla HTML, CSS, and JavaScript based on Miro wireframes to validate user flows, layout structure, and interactivity without a backend.
 
 ---
 
@@ -8,32 +8,96 @@ Interactive front-end prototype for **PawMatch**, an animal shelter and pet adop
 
 ```text
 PawMatch/
-├── index.html          # Home page (emergency bar, hero banner, featured pets, quick actions)
-├── adopt.html          # Pet adoption catalog page ("Zwierzaki do adopcji")
+├── README.md           # Project documentation and development conventions
+├── index.html          # Home page (emergency bar, hero, featured pets, quick actions)
+├── adopt.html          # Searchable pet adoption catalog and filters
+├── animal.html         # Shared animal profile, gallery and characteristic meters
+├── application.html    # Adoption application, review and confirmation
+├── match.html          # Match questionnaire and ranked compatibility results
+├── behavior.html       # Behavioral consultation form and outcome screens
 ├── css/
 │   ├── reset.css       # Browser default style reset
-│   ├── variables.css   # Global design tokens (colors, typography, spacing, radii, shadows)
-│   └── style.css       # Shared UI components and page-specific layouts
+│   ├── variables.css   # Global design tokens
+│   └── style.css       # Shared components, page layouts and responsive styles
 ├── js/
-│   ├── data.js         # Mock dataset (animals list) and route constants
-│   └── main.js         # DOM rendering and prototype user flow handlers
+│   ├── data.js         # Animal dataset, profile details, routes and shared questions
+│   ├── main.js         # Featured animal rendering and shared placeholder handlers
+│   └── flows.js        # Catalog, profiles, Match, forms and exception handling
 └── assets/
-    ├── icons/          # SVG icons and UI graphics
-    └── images/         # Pet photos and static placeholders
+    ├── icons/          # Reserved for SVG icons and UI graphics
+    └── images/         # Reserved for pet photos and other static images
 ```
+
+---
+
+## Running Locally
+
+No dependencies, build tools or backend are required. Open the project folder in Visual Studio Code and launch `index.html` using Live Server, or run the following command from the `PawMatch/` directory:
+
+```bash
+python -m http.server 8000
+```
+
+Open `http://localhost:8000` in a browser. A local HTTP server is recommended for consistent `sessionStorage` behavior across pages.
+
+---
+
+## Pages & User Flows
+
+### `index.html` — Home Page
+- Emergency hotline, navigation, hero banner and featured animal cards.
+- Direct links to the adoption catalog and Match questionnaire.
+- Quick actions include behavioral consultation.
+- Featured animals link to their individual profiles.
+
+### `adopt.html` — Adoption Catalog
+- Search by animal name and display the current result count.
+- Pill-shaped filters for species (Pies, Kot, Inne), breed, age group, gender, size and activity.
+- Breed options depend on the selected species. Multiple choices within one group use OR; different groups use AND.
+- Clear filters, empty-result handling and responsive animal cards (four columns on large screens).
+- Animal banners and profile buttons link to the shared profile page.
+
+### `animal.html` — Animal Profile
+- Loads an animal using its ID in the URL, e.g. `animal.html?animal=burek`.
+- Displays breed, age, gender, size, shelter stay, health status tags and description.
+- Interactive placeholder gallery with four activity tiles.
+- Characteristic meters for energy, attitude towards children, other animals and health.
+- Links to the adoption application and behavioral consultation (with animal details prefilled).
+- Returns to the catalog or Match results depending on the entry path; handles unknown animal IDs.
+
+### `application.html` — Adoption Application
+- Displays the selected animal alongside the form.
+- Collects contact details, city, household information, time alone, care conditions, motivation and personal data consent.
+- Reuses answers from Match when reached through a Match result; answers remain editable.
+- Validates required fields, displays a review screen and allows corrections before confirmation.
+- Provides a link to post-adoption assistance after confirmation.
+
+### `match.html` — Match Questionnaire
+- Five questions covering housing, daily care time, activity, experience and monthly budget.
+- Progress indicator, missing-answer validation and editable answers.
+- Ranked results with percentage scores, species filtering and links to animal profiles.
+- All animals are displayed by default, including uncertain matches.
+- Supports restarting the questionnaire and returning to previously calculated results.
+
+### `behavior.html` — Behavioral Consultation
+- Three sections: animal information, problem description, contact details and preferred appointment time.
+- Supports dogs, cats and other animals, including post-adoption difficulties.
+- Required personal data consent and minimum 50-character problem description with a live counter.
+- Outcome screens for standard requests, unavailable appointments, waiting list, manual assessment and veterinary recommendations.
+- Urgent situations display a warning and disable submission. Appointment requests can be edited or cancelled in the interface.
 
 ---
 
 ## Styling & Architecture Conventions
 
 ### 1. CSS Load Order
-Every HTML page must load stylesheets in the following strict order inside `<head>`:
+Every HTML page loads stylesheets in the following order inside `<head>`:
 1. `css/reset.css` — normalizes browser defaults.
 2. `css/variables.css` — defines `:root` custom properties.
-3. `css/style.css` — consumes those variables to style components and layouts.
+3. `css/style.css` — styles shared components and page-specific layouts.
 
 ### 2. Design Tokens (`css/variables.css`)
-Avoid hardcoding hex colors, font sizes, or border radii directly in `style.css`. Always use tokens from `variables.css`:
+Prefer existing tokens instead of hardcoding new colors, font sizes or border radii:
 - **Brand & Actions:** `--color-primary`, `--color-primary-hover`, `--color-primary-soft`
 - **Emergency / Alerts:** `--color-danger`, `--color-danger-dark`
 - **Surfaces & Text:** `--color-bg-page`, `--color-bg-surface`, `--color-border`, `--color-text-main`, `--color-text-muted`
@@ -46,18 +110,78 @@ Classes follow a simplified **BEM-like** convention (`block__element--modifier`)
 - **Element:** `.animal-card__banner`, `.animal-card__body`
 - **Modifier:** `.animal-card__banner--yellow`, `.btn--primary`, `.main-nav__link--active`
 
+### 4. Shared Layout
+The header, emergency bar, buttons and cards use shared styles. All six navigation links remain on one row; on narrow screens the navigation can move below the logo and scroll horizontally. The Contact link is labeled `Kontakt`.
+
 ---
 
 ## JavaScript & Mock Data
 
 ### `js/data.js`
 Acts as a lightweight local database:
-- `ANIMALS_DATA`: Array of animal objects (`id`, `name`, `species`, `ageGroup`, `gender`, `size`, `activity`, `theme`, `featured`, etc.).
-- `ROUTES`: Centralized map of HTML page paths (`home`, `adopt`) used for navigation links.
+- `ANIMALS_DATA`: ten animal objects containing identification, catalog attributes, descriptions, placeholder themes and Match requirements.
+- `ANIMAL_DETAILS`: additional breed and care attributes for the original animals.
+- `PROFILE_DETAILS`: shelter stay, extended descriptions and four characteristic values; combined with status tags into each animal's `profile` object.
+- `MATCH_QUESTIONS`: shared question keys, labels and answer options used by Match and the adoption form.
+- `ROUTES`: centralized paths for all six HTML pages.
+
+When adding an animal, provide a unique ID, catalog attributes, Match requirements and a corresponding entry in `PROFILE_DETAILS`. Profile meter values are separate from Match scores.
 
 ### `js/main.js`
-- Dynamically renders `featured: true` animals onto the home page (`#featured-animals-grid`).
-- Binds prototype event listeners (`alert` placeholders or navigation triggers) for unimplemented screens (e.g., Match Quiz, Found Animal Report).
-- Scripts are loaded at the bottom of `<body>` in order: `data.js` first, then `main.js`.
+- Renders animals marked `featured: true` into `#featured-animals-grid`.
+- Links featured cards to the shared animal profile.
+- Binds placeholder handlers for remaining unimplemented actions, including found animal reporting.
 
+### `js/flows.js`
+- `renderCatalog()` — generates filters, cards and search results.
+- `renderAnimal()` — renders the selected profile and interactive gallery.
+- `matchScore()` / `renderMatch()` — calculates compatibility and manages the questionnaire and results.
+- `renderApplication()` / `reviewForm()` — generates the adoption form, review and confirmation.
+- `renderBehavior()` — manages consultation validation, prefilled fields and outcome screens.
+- Shared helpers manage URL parameters, form values, navigation and session state. Page renderers are selected using the corresponding main element ID.
 
+### Script Load Order
+Scripts are loaded at the bottom of `<body>`: `data.js`, then `main.js`, followed by `flows.js` on the five subpages. The home page only requires the first two scripts.
+
+---
+
+## Match Logic & Session State
+
+Each answer and animal requirement uses an ordinal value from 0 to 2. Housing, time, experience and budget receive full credit when the answer meets or exceeds the requirement; each level below reduces credit by half. Activity uses absolute distance between the answer and the animal's requirement. The five equally weighted scores are averaged, converted to a rounded percentage and sorted in descending order.
+
+If an animal lacks a required attribute, its score is treated as uncertain rather than a percentage. Fafik intentionally lacks the experience attribute to demonstrate this case. If no displayed animal reaches 70%, a low-match notice appears while the available results remain visible.
+
+Completed answers are stored in `sessionStorage` under `pawmatch.answers`. The `from=match` URL parameter preserves the Match entry path and enables prefilling the adoption form. `match.html?results=1` restores results when complete answers are available. Restarting or clearing the questionnaire resets the saved answers.
+
+---
+
+## Exception States & Manual Test Checklist
+
+| Scenario | Expected behavior |
+| --- | --- |
+| Featured or catalog animal selected | Shared profile opens with the correct animal ID |
+| Species and breed filters selected | Breed choices and result count update |
+| No catalog results | Empty-result message appears |
+| Invalid animal ID | Error message and catalog link appear |
+| Incomplete Match questionnaire | Missing questions are highlighted |
+| No score reaches 70% | Low-match notice; results remain visible |
+| Fafik in Match results | Uncertain compatibility is displayed |
+| Adoption opened from Match | Shared answers are prefilled and editable |
+| Adoption form submitted | Review screen, correction option and confirmation |
+| Consultation description under 50 characters | Validation prevents submission |
+| Consultation marked urgent | Warning and disabled submit button |
+| Health symptoms selected | Veterinary consultation recommendation |
+| Problem type Nie wiem or Inne | Manual assessment outcome |
+| Sunday or 12:00 selected with a date | Unavailable appointment and alternative/waiting-list options |
+| Standard consultation request | Summary with edit and cancellation options |
+| Narrow viewport | Responsive layout and horizontally scrollable navigation when needed |
+
+---
+
+## Current Scope & Limitations
+
+- Animal data, health tags, characteristic meters and Match scores are fictional and intended for interface testing.
+- Appointment availability rules (Sunday and 12:00) and the 70% Match threshold are illustrative. No actual availability or medical assessment is performed.
+- Forms are client-side only: no submissions, bookings, emails or SMS are sent. Contact details are not persisted; only Match answers are stored in the browser session. Confirmation text represents the intended service experience.
+- Photos are represented by pastel placeholders. The asset directories are currently empty.
+- Care, volunteering, donations, found animal reporting and partner shelter modules are outside the implemented scope. Separate appointment scheduling, calendar export and veterinary referral downloads are not implemented.
