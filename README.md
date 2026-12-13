@@ -30,18 +30,6 @@ PawMatch/
 
 ---
 
-## Running Locally
-
-No dependencies, build tools or backend are required. Open the project folder in Visual Studio Code and launch `index.html` using Live Server, or run the following command from the `PawMatch/` directory:
-
-```bash
-python -m http.server 8000
-```
-
-Open `http://localhost:8000` in a browser. A local HTTP server is recommended for consistent `sessionStorage` behavior across pages.
-
----
-
 ## Pages & User Flows
 
 ### `index.html` — Home Page
