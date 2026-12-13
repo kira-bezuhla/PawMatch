@@ -28,8 +28,12 @@
 
       <nav class="main-nav" aria-label="Nawigacja główna">
         <ul class="main-nav__list">
-          <li><a href="adopt.html" class="main-nav__link main-nav__link--active">Zwierzaki do adopcji</a></li>
-          <li><a href="index.html" class="main-nav__link">Strona główna</a></li>
+          <li><a href="adopt.html" class="main-nav__link main-nav__link--active" aria-current="page">Zwierzaki do adopcji</a></li>
+          <li><a href="match.html" class="main-nav__link">Dopasuj zwierzaka do stylu życia (Match)</a></li>
+          <li><a href="#care" class="main-nav__link" data-action="info">Opieka nad Twoim pupilem</a></li>
+          <li><a href="#volunteer" class="main-nav__link" data-action="volunteer">Dołącz do grona</a></li>
+          <li><a href="#donate" class="main-nav__link" data-action="donate">Darowizna</a></li>
+          <li><a href="behavior.html" class="main-nav__link">Kontakt</a></li>
         </ul>
       </nav>
 
@@ -39,15 +43,9 @@
     </div>
   </header>
 
-  <!-- Adoption catalog placeholder -->
-  <main class="container" style="padding-block: 32px;">
-    <h1 class="section-title" style="margin-bottom: 16px;">Zwierzaki do adopcji</h1>
-    <p style="color: var(--color-text-muted);">
-      Catalog and filter layout will be added in the next step.
-    </p>
-  </main>
-
+  <main class="container page" id="adopt-page"></main>
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/flows.js"></script>
 </body>
 </html>
