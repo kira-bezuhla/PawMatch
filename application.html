@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawMatch — Formularz adopcyjny</title>
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Emergency hotline top bar -->
+  <div class="emergency-bar" role="region" aria-label="Numer alarmowy">
+    <div class="container emergency-bar__inner">
+      <span class="emergency-bar__label">Zwierzę w niebezpieczeństwie? Zadzwoń od razu:</span>
+      <a href="tel:124299241" class="emergency-bar__phone">12 429 92 41</a>
+      <span class="emergency-bar__hours">czynne całą dobę</span>
+    </div>
+  </div>
+
+  <!-- Main header and navigation -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="logo" aria-label="PawMatch strona główna">
+        <span class="logo__mark" aria-hidden="true"></span>
+        <span class="logo__text">Paw <strong>Match</strong></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Nawigacja główna">
+        <ul class="main-nav__list">
+          <li><a href="adopt.html" class="main-nav__link main-nav__link--active" aria-current="page">Zwierzaki do adopcji</a></li>
+          <li><a href="match.html" class="main-nav__link">Dopasuj zwierzaka do stylu życia (Match)</a></li>
+          <li><a href="#care" class="main-nav__link" data-action="info">Opieka nad Twoim pupilem</a></li>
+          <li><a href="#volunteer" class="main-nav__link" data-action="volunteer">Dołącz do grona</a></li>
+          <li><a href="#donate" class="main-nav__link" data-action="donate">Darowizna</a></li>
+          <li><a href="behavior.html" class="main-nav__link">Kontakt</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="btn btn--danger" id="report-found-btn">
+        Zgłoś znalezione zwierzę
+      </button>
+    </div>
+  </header>
+
+  <main class="container page" id="application-page"></main>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/flows.js"></script>
+</body>
+</html>
