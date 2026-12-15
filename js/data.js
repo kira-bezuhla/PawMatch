@@ -174,3 +174,15 @@ ANIMALS_DATA.forEach(animal => {
   const tags = animal.species === 'Inne' ? ['Zaszczepiony'] : animal.gender === 'samica' ? ['Zaszczepiona','Wysterylizowana','Zaczipowana'] : ['Zaszczepiony','Wykastrowany','Zaczipowany'];
   animal.profile = { stay, description, traits, tags };
 });
+
+ROUTES.donate = 'donate.html';
+
+// Organization details for the donation module
+const DONATION_CONFIG = {
+  organization: 'Fundacja PawMatch',
+  recipient: 'Fundacja PawMatch, ul. Przykładowa 1, 30-001 Kraków',
+  iban: 'PL 12 3456 7890 0000 0000 1234 5678',
+  krs: '0000123456',
+  amounts: [20, 50, 100],
+  petIds: ['burek', 'fafik', 'mruczka']
+};

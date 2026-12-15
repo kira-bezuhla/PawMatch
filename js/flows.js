@@ -76,5 +76,276 @@ function renderBehavior(root) {
   const edit=()=>{root.querySelector('#outcome')?.remove();form.hidden=false;};
   form.onsubmit=event=>{event.preventDefault();if(e.urgent.checked)return;if(e.health.checked)return outcome('Zalecamy konsultację weterynaryjną','Objawy zdrowotne wymagają oceny weterynarza. Formularz nie stawia diagnozy.','info-panel',[['Wróć do formularza',edit]]);if(e.reason.value==='Nie wiem'||e.reason.value==='Inne')return outcome('Potrzebna dodatkowa ocena','Pracownik powinien ustalić, jaka pomoc jest potrzebna.','info-panel',[['Wyślij zgłoszenie do oceny',()=>outcome('Dziękujemy','Zgłoszenie zostało przekazane do oceny.','')],['Popraw opis',edit]]);if(e.date.value&&(new Date(e.date.value+'T12:00').getDay()===0||e.hour.value==='12:00'))return outcome('Brak wolnych terminów','Brak wolnych terminów w wybranym czasie. Wybierz inny termin.','warning',[['Zobacz inne terminy',edit],['Lista oczekujących',()=>outcome('Lista oczekujących','Twoje zgłoszenie zostało dodane do listy oczekujących.','')]]);outcome('Wizyta u behawiorysty — podsumowanie',e.date.value?'Preferowany termin: '+e.date.value+' o '+e.hour.value+'.':'Termin do ustalenia z pracownikiem.','',[['Zmień termin',edit],['Odwołaj zgłoszenie',()=>outcome('Zgłoszenie odwołane','Twoje zgłoszenie zostało anulowane.','')]]);};
 }
-const pages = {adopt:renderCatalog, animal:renderAnimal, application:renderApplication, match:renderMatch, behavior:renderBehavior};
+function renderDonate(root) {
+  const pets = DONATION_CONFIG.petIds
+    .map(id => ANIMALS_DATA.find(a => a.id === id))
+    .filter(Boolean);
+
+  const state = {
+    goal: 'general',      // 'general' | 'animal'
+    petId: pets[0]?.id || 'burek',
+    frequency: 'once',    // 'once' | 'monthly'
+    amount: 50,
+    isCustom: false,
+    customValue: '',
+    method: 'transfer'    // 'transfer' | 'qr' | 'tax'
+  };
+
+  const getSelectedPet = () => pets.find(p => p.id === state.petId) || pets[0];
+  const getActiveAmount = () => {
+    const val = state.isCustom ? Number(state.customValue) : state.amount;
+    return Number.isFinite(val) && val > 0 ? val : 0;
+  };
+  const getTransferTitle = () => {
+    const base = state.goal === 'animal'
+      ? `Darowizna na leczenie: ${getSelectedPet().name}`
+      : 'Darowizna na utrzymanie zwierząt';
+    return state.frequency === 'monthly' ? `${base} (comiesięczna)` : base;
+  };
+  const getTaxGoal = () => (
+    state.goal === 'animal'
+      ? `Leczenie: ${getSelectedPet().name}`
+      : 'Utrzymanie zwierząt'
+  );
+
+  // Decorative QR code SVG matching the wireframe
+  const qrSvg = `
+    <svg class="donate-qr__svg" viewBox="0 0 120 120" role="img" aria-label="Kod QR do płatności">
+      <rect width="120" height="120" fill="#ffffff" rx="8"/>
+      <g fill="#111827">
+        <path d="M10 10h34v34H10zm6 6v22h22V16zm6 6h10v10H22z"/>
+        <path d="M76 10h34v34H76zm6 6v22h22V16zm6 6h10v10H88z"/>
+        <path d="M10 76h34v34H10zm6 6v22h22V82zm6 6h10v10H22z"/>
+        <rect x="52" y="10" width="8" height="8"/><rect x="64" y="16" width="6" height="12"/>
+        <rect x="52" y="26" width="10" height="8"/><rect x="52" y="40" width="8" height="10"/>
+        <rect x="10" y="52" width="12" height="8"/><rect x="28" y="52" width="8" height="8"/>
+        <rect x="42" y="52" width="16" height="8"/><rect x="64" y="48" width="10" height="12"/>
+        <rect x="80" y="52" width="12" height="8"/><rect x="98" y="52" width="12" height="10"/>
+        <rect x="18" y="64" width="14" height="6"/><rect x="48" y="66" width="12" height="8"/>
+        <rect x="68" y="66" width="10" height="10"/><rect x="84" y="66" width="10" height="8"/>
+        <rect x="52" y="80" width="8" height="12"/><rect x="64" y="82" width="12" height="8"/>
+        <rect x="82" y="80" width="12" height="12"/><rect x="100" y="76" width="10" height="14"/>
+        <rect x="52" y="98" width="14" height="12"/><rect x="72" y="96" width="10" height="14"/>
+        <rect x="88" y="98" width="22" height="12"/>
+      </g>
+    </svg>`;
+
+  function copyRow(label, value, copyable = true) {
+    return `
+      <div class="donate-card">
+        <div class="donate-card__content">
+          <span class="donate-card__label">${label}</span>
+          <strong class="donate-card__value">${value}</strong>
+        </div>
+        ${copyable ? `<button type="button" class="btn btn--copy" data-copy="${value.replace(/"/g, '&quot;')}">Kopiuj</button>` : ''}
+      </div>`;
+  }
+
+  function renderRightPanel() {
+    const amount = getActiveAmount();
+    const amountText = amount > 0
+      ? `${amount} zł${state.frequency === 'monthly' ? ' / mies.' : ''}`
+      : 'wpisz kwotę';
+
+    let body = '';
+    if (state.method === 'transfer') {
+      body = `
+        <div class="donate-card donate-card--summary">
+          <span>Twoja darowizna: <strong>${amountText}</strong></span>
+        </div>
+        ${copyRow('Odbiorca', DONATION_CONFIG.recipient)}
+        ${copyRow('Numer konta', DONATION_CONFIG.iban)}
+        ${copyRow('Tytuł przelewu', getTransferTitle())}
+      `;
+    } else if (state.method === 'qr') {
+      body = `
+        <div class="donate-card donate-card--summary">
+          <span>Twoja darowizna: <strong>${amountText}</strong></span>
+        </div>
+        <div class="donate-qr">
+          <div class="donate-qr__box">${qrSvg}</div>
+          <div class="donate-qr__info">
+            <h3>Zeskanuj i zapłać</h3>
+            <p>Otwórz aplikację bankową, wybierz „Płać kodem QR” i zeskanuj kod. Kwota i tytuł wypełnią się same.</p>
+            <p class="donate-qr__note">Kod jest generowany dla wybranej kwoty i celu.</p>
+          </div>
+        </div>
+      `;
+    } else {
+      body = `
+        <div class="donate-card donate-tax-hero">
+          <strong class="donate-tax-hero__percent">1,5%</strong>
+          <p>Przekaż część swojego podatku dochodowego. Nic nie dopłacasz, to nie zmienia kwoty podatku.</p>
+        </div>
+        ${copyRow('Organizacja', DONATION_CONFIG.organization, false)}
+        ${copyRow('Numer KRS', DONATION_CONFIG.krs)}
+        ${copyRow('Cel szczegółowy (opcjonalnie)', getTaxGoal())}
+        <ol class="donate-steps">
+          <li><span>1</span><p><strong>Wpisz KRS</strong> w rocznym zeznaniu podatkowym (PIT) w rubryce o 1,5% dla OPP.</p></li>
+          <li><span>2</span><p><strong>Wpisz kwotę</strong> wyliczoną w zeznaniu i dodaj cel szczegółowy.</p></li>
+        </ol>
+      `;
+    }
+
+    const panel = root.querySelector('#donate-panel-body');
+    if (panel) panel.innerHTML = body;
+
+    root.querySelectorAll('[data-method]').forEach(btn => {
+      const active = btn.dataset.method === state.method;
+      btn.classList.toggle('donate-tab--active', active);
+      btn.setAttribute('aria-selected', active);
+    });
+  }
+
+  function render() {
+    root.innerHTML = `
+      <div class="donate-layout">
+        <section class="donate-config">
+          ${heading('Wesprzyj nasze zwierzaki', 'Każda kwota ma znaczenie. Wybierz cel, rodzaj wpłaty i kwotę.')}
+
+          <div class="donate-group">
+            <h2 class="donate-group__title">Cel darowizny</h2>
+            <div class="donate-grid-2">
+              <button type="button" class="donate-option ${state.goal === 'general' ? 'donate-option--active' : ''}" data-goal="general" aria-pressed="${state.goal === 'general'}">
+                <strong>Ogólne utrzymanie</strong>
+                <span>Karma, opieka, schronienie</span>
+              </button>
+              <button type="button" class="donate-option ${state.goal === 'animal' ? 'donate-option--active' : ''}" data-goal="animal" aria-pressed="${state.goal === 'animal'}">
+                <strong>Leczenie konkretnego zwierzaka</strong>
+                <span>Zbiórka na zabieg lub terapię</span>
+              </button>
+            </div>
+
+            <div class="donate-pets" ${state.goal === 'animal' ? '' : 'hidden'}>
+              <span class="donate-pets__label">Wybierz zwierzaka:</span>
+              <div class="donate-pets__list">
+                ${pets.map(pet => `
+                  <button type="button" class="donate-pet-pill ${state.petId === pet.id ? 'donate-pet-pill--active' : ''}" data-pet="${pet.id}" aria-pressed="${state.petId === pet.id}">
+                    ${pet.name}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="donate-group">
+            <h2 class="donate-group__title">Rodzaj wpłaty</h2>
+            <div class="donate-grid-2">
+              <button type="button" class="donate-option ${state.frequency === 'once' ? 'donate-option--active' : ''}" data-frequency="once" aria-pressed="${state.frequency === 'once'}">
+                <strong>Jednorazowa</strong>
+                <span>Wpłacam raz</span>
+              </button>
+              <button type="button" class="donate-option ${state.frequency === 'monthly' ? 'donate-option--active' : ''}" data-frequency="monthly" aria-pressed="${state.frequency === 'monthly'}">
+                <strong>Comiesięczna</strong>
+                <span>Regularne wsparcie</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="donate-group">
+            <h2 class="donate-group__title">Kwota</h2>
+            <div class="donate-amounts">
+              ${DONATION_CONFIG.amounts.map(val => `
+                <button type="button" class="donate-amount ${!state.isCustom && state.amount === val ? 'donate-option--active' : ''}" data-amount="${val}" aria-pressed="${!state.isCustom && state.amount === val}">
+                  ${val} zł
+                </button>
+              `).join('')}
+              <button type="button" class="donate-amount ${state.isCustom ? 'donate-option--active' : ''}" data-amount="custom" aria-pressed="${state.isCustom}">
+                Inna kwota
+              </button>
+            </div>
+            <div class="donate-custom" ${state.isCustom ? '' : 'hidden'}>
+              <label for="custom-amount-input">Wpisz własną kwotę (zł)</label>
+              <input id="custom-amount-input" type="number" min="1" step="1" placeholder="np. 75" value="${state.customValue}">
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel info-panel donate-panel" aria-label="Szczegóły płatności">
+          <div class="donate-tabs" role="tablist">
+            <button type="button" role="tab" class="donate-tab" data-method="transfer">Przelew tradycyjny</button>
+            <button type="button" role="tab" class="donate-tab" data-method="qr">Kod QR</button>
+            <button type="button" role="tab" class="donate-tab" data-method="tax">1,5% podatku</button>
+          </div>
+          <div id="donate-panel-body" class="donate-panel__body"></div>
+        </aside>
+      </div>
+    `;
+
+    renderRightPanel();
+  }
+
+  root.addEventListener('click', async e => {
+    const goalBtn = e.target.closest('[data-goal]');
+    if (goalBtn) {
+      state.goal = goalBtn.dataset.goal;
+      return render();
+    }
+
+    const petBtn = e.target.closest('[data-pet]');
+    if (petBtn) {
+      state.petId = petBtn.dataset.pet;
+      return render();
+    }
+
+    const freqBtn = e.target.closest('[data-frequency]');
+    if (freqBtn) {
+      state.frequency = freqBtn.dataset.frequency;
+      return render();
+    }
+
+    const amountBtn = e.target.closest('[data-amount]');
+    if (amountBtn) {
+      if (amountBtn.dataset.amount === 'custom') {
+        state.isCustom = true;
+      } else {
+        state.isCustom = false;
+        state.amount = Number(amountBtn.dataset.amount);
+      }
+      render();
+      if (state.isCustom) root.querySelector('#custom-amount-input')?.focus();
+      return;
+    }
+
+    const methodBtn = e.target.closest('[data-method]');
+    if (methodBtn) {
+      state.method = methodBtn.dataset.method;
+      return renderRightPanel();
+    }
+
+    const copyBtn = e.target.closest('[data-copy]');
+    if (copyBtn) {
+      const text = copyBtn.dataset.copy;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        // Fallback for non-HTTPS local preview
+        const tmp = document.createElement('textarea');
+        tmp.value = text;
+        document.body.append(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        tmp.remove();
+      }
+      const prev = copyBtn.textContent;
+      copyBtn.textContent = 'Skopiowano!';
+      copyBtn.classList.add('btn--copy-done');
+      setTimeout(() => {
+        copyBtn.textContent = prev;
+        copyBtn.classList.remove('btn--copy-done');
+      }, 1500);
+    }
+  });
+
+  root.addEventListener('input', e => {
+    if (e.target.id === 'custom-amount-input') {
+      state.customValue = e.target.value;
+      renderRightPanel();
+    }
+  });
+
+  render();
+}
+const pages = {adopt:renderCatalog, animal:renderAnimal, application:renderApplication, match:renderMatch, behavior:renderBehavior, donate:renderDonate};
 Object.entries(pages).forEach(([id,render])=>{const root=document.getElementById(`${id}-page`);if(root)render(root);});
+

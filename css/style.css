@@ -566,3 +566,325 @@
 .profile-actions { margin-top: 20px; }
 #animal-page [data-photo]:nth-child(4), .animal-card__banner--blue { background: var(--color-info-border); color: var(--color-info-text, var(--color-text-main)); }
 @media (max-width: 700px) { #adopt-page .catalog-layout, #animal-page .profile { grid-template-columns: 1fr; } #adopt-page .panel { border: 0; padding: 0; } .profile-trait { gap: 6px; } }
+
+/* Donation page */
+.donate-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.donate-group {
+  margin-bottom: 22px;
+}
+
+.donate-group__title {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--color-text-main);
+  margin-bottom: 10px;
+}
+
+.donate-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.donate-option,
+.donate-amount {
+  text-align: left;
+  background-color: var(--color-bg-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.donate-option strong {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+.donate-option span {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.donate-option:hover,
+.donate-amount:hover {
+  border-color: var(--color-primary);
+}
+
+.donate-option--active {
+  background-color: var(--card-mint-bg);
+  border-color: var(--color-primary);
+}
+
+.donate-option--active strong,
+.donate-option--active span {
+  color: var(--color-primary-hover);
+}
+
+/* Pet selector for specific animal treatment */
+.donate-pets {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.donate-pets[hidden] {
+  display: none;
+}
+
+.donate-pets__label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.donate-pets__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.donate-pet-pill {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--color-text-main);
+  transition: background-color var(--transition-fast);
+}
+
+.donate-pet-pill:hover {
+  background-color: var(--color-bg-surface);
+}
+
+.donate-pet-pill--active {
+  background-color: var(--card-yellow-bg);
+  color: var(--card-yellow-text);
+}
+
+/* Amount cards */
+.donate-amounts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.donate-amount {
+  min-height: 96px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+}
+
+.donate-custom {
+  margin-top: 12px;
+  max-width: 240px;
+}
+
+.donate-custom[hidden] {
+  display: none;
+}
+
+/* Right payment panel */
+.donate-panel {
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  gap: 18px;
+}
+
+.donate-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.donate-tab {
+  background-color: var(--color-bg-page);
+  border: 1px solid var(--color-info-border);
+  border-radius: var(--radius-pill);
+  padding: 10px 12px;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: #1e40af;
+  text-align: center;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.donate-tab--active {
+  background-color: #6096f6;
+  border-color: #6096f6;
+  color: var(--color-text-inverse);
+}
+
+.donate-panel__body {
+  display: grid;
+  gap: 12px;
+}
+
+.donate-card {
+  background-color: var(--color-bg-page);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.donate-card--summary {
+  font-size: var(--font-size-base);
+  color: var(--color-text-muted);
+}
+
+.donate-card--summary strong {
+  color: var(--color-text-main);
+  font-size: var(--font-size-lg);
+}
+
+.donate-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.donate-card__label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.donate-card__value {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-main);
+  overflow-wrap: anywhere;
+}
+
+.btn--copy {
+  background-color: var(--color-bg-page);
+  border: 1.5px solid #6096f6;
+  color: #1e40af;
+  padding: 5px 14px;
+  font-size: var(--font-size-xs);
+  flex-shrink: 0;
+}
+
+.btn--copy:hover,
+.btn--copy-done {
+  background-color: #6096f6;
+  color: var(--color-text-inverse);
+}
+
+/* QR code tab */
+.donate-qr {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  padding-top: 6px;
+}
+
+.donate-qr__box {
+  background-color: var(--color-bg-page);
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+
+.donate-qr__svg {
+  width: 100%;
+  height: auto;
+}
+
+.donate-qr__info {
+  display: grid;
+  gap: 8px;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.donate-qr__info h3 {
+  font-size: var(--font-size-base);
+  color: var(--color-text-main);
+}
+
+.donate-qr__note {
+  font-size: var(--font-size-xs);
+}
+
+/* 1.5% tax tab */
+.donate-tax-hero {
+  align-items: center;
+  gap: 16px;
+}
+
+.donate-tax-hero__percent {
+  font-size: 2.25rem;
+  line-height: 1;
+  font-weight: 800;
+  color: #1e40af;
+  flex-shrink: 0;
+}
+
+.donate-tax-hero p {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.donate-steps {
+  display: grid;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.donate-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.donate-steps li strong {
+  color: var(--color-text-main);
+}
+
+.donate-steps span {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #6096f6;
+  color: var(--color-text-inverse);
+  font-size: var(--font-size-xs);
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1000px) {
+  .donate-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .donate-grid-2,
+  .donate-amounts,
+  .donate-tabs,
+  .donate-qr {
+    grid-template-columns: 1fr;
+  }
+}
