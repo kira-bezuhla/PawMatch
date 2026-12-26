@@ -7,7 +7,7 @@ const readAnswers = () => { try { return JSON.parse(sessionStorage.getItem('pawm
 const saveAnswers = answers => sessionStorage.setItem('pawmatch.answers', JSON.stringify(answers));
 const heading = (title, subtitle = '') => `<h1 class="section-title">${title}</h1><p class="page__intro">${subtitle}</p>`;
 const options = values => values.map(value => `<option>${value}</option>`).join('');
-const banner = item => `<div class="animal-card__banner animal-card__banner--${item.theme}">${item.name}</div>`;
+const banner = item => `<div class="animal-card__banner animal-card__banner--${item.theme}"><img src="assets/images/${item.id}-0.webp" alt="${item.name}" loading="lazy"></div>`;
 const card = (item, match = false, score = null) => `<article class="animal-card"><a href="${profileUrl(item, match)}"><span class="species-tag">${item.species}</span>${banner(item)}</a><div class="animal-card__body"><h2>${item.name}</h2><p>${item.shortMeta} · ${item.breed}</p><p>${item.description}</p>${score === null ? '' : score < 0 ? '<p class="warning">Dopasowanie niepewne — brakuje danych.</p>' : `<strong class="match-score">Dopasowanie: ${score}%</strong>`}<a class="btn btn--outline-primary" href="${profileUrl(item, match)}">Więcej</a></div></article>`;
 const field = (label, name, type = 'text') => `<label>${label}<input name="${name}" type="${type}" required></label>`;
 const question = (q, answers = {}) => `<fieldset><legend>${q.label}</legend><div class="choices">${q.options.map((label, i) => `<label class="choice"><input type="radio" name="${q.key}" value="${i}" required ${String(answers[q.key]) === String(i) ? 'checked' : ''}><span>${label}</span></label>`).join('')}</div></fieldset>`;
@@ -42,12 +42,55 @@ function renderCatalog(root) {
 function renderAnimal(root) {
   if (!animal) return missing(root);
   const details = animal.profile;
-  const scenes = ['na spacerze','w ogrodzie','podczas zabawy','podczas drzemki'];
-  const themes = ['yellow','mint','peach','blue'];
-  const traits = ['Energia','Stosunek do dzieci','Inne zwierzęta','Zdrowie'];
-  root.innerHTML = `<div class="profile-breadcrumb">${back(fromMatch ? 'match.html?results=1' : ROUTES.adopt, fromMatch ? 'Wyniki Match' : 'Zwierzaki do adopcji')} / ${animal.species} / <strong>${animal.name}</strong></div><div class="profile"><section><div class="animal-card__banner animal-card__banner--yellow">${animal.name} ${scenes[0]}</div><div class="choices profile-gallery">${['Spacer','Ogród','Zabawa','Drzemka'].map((label,i)=>`<button class="btn btn--outline-primary" data-photo="${i}" aria-pressed="${i===0}">${label}</button>`).join('')}</div></section><section class="profile-info"><h1>${animal.name}</h1><p class="profile-meta">${animal.species==='Inne'?'Królik':animal.species}, ${animal.gender}, ${animal.age}, ${animal.fullMeta.split(', ').pop()}, w schronisku od: ${details.stay}</p><p class="profile-meta">Rasa: ${animal.breed}</p><div class="profile-tags">${details.tags.map(tag=>`<span>${tag}</span>`).join('')}</div><p class="profile-description">${details.description}</p><div class="profile-traits">${traits.map((label,i)=>{const [value,text]=details.traits[i];return `<div class="profile-trait"><strong>${label}</strong><meter min="0" max="100" value="${value}" aria-label="${label}: ${text}"></meter><span>${text}</span></div>`;}).join('')}</div><div class="choices profile-actions"><a class="btn btn--primary" href="application.html?animal=${animal.id}${fromMatch?'&from=match':''}">Wypełnij formularz adopcyjny</a><a class="btn btn--outline-primary" href="behavior.html?animal=${animal.id}">Umów spotkanie</a></div></section></div>`;
-  root.querySelectorAll('[data-photo]').forEach(btn=>btn.onclick=()=>{const i=Number(btn.dataset.photo), main=root.querySelector('.animal-card__banner');main.className=`animal-card__banner animal-card__banner--${themes[i]}`;main.textContent=`${animal.name} ${scenes[i]}`;root.querySelectorAll('[data-photo]').forEach(b=>b.setAttribute('aria-pressed',b===btn));});
+  const scenes = ['Portret', 'Zabawa', 'Drzemka', 'Na co dzień'];
+  const traits = ['Energia', 'Stosunek do dzieci', 'Inne zwierzęta', 'Zdrowie'];
+
+  root.innerHTML = `
+    <div class="profile-breadcrumb">${back(fromMatch ? 'match.html?results=1' : ROUTES.adopt, fromMatch ? 'Wyniki Match' : 'Zwierzaki do adopcji')} / ${animal.species} / <strong>${animal.name}</strong></div>
+    <div class="profile">
+      <section>
+        <div class="animal-card__banner animal-card__banner--${animal.theme} profile-main-photo">
+          <img id="profile-main-img" src="assets/images/${animal.id}-0.webp" alt="${animal.name} — ${scenes[0]}">
+        </div>
+        <div class="choices profile-gallery">
+          ${scenes.map((label, i) => `
+            <button type="button" class="profile-thumb" data-photo="${i}" aria-pressed="${i === 0}" aria-label="${animal.name} — ${label}">
+              <img src="assets/images/${animal.id}-${i}.webp" alt="${animal.name} — ${label}" loading="lazy">
+              <span>${label}</span>
+            </button>
+          `).join('')}
+        </div>
+      </section>
+      <section class="profile-info">
+        <h1>${animal.name}</h1>
+        <p class="profile-meta">${animal.species === 'Inne' ? 'Królik' : animal.species}, ${animal.gender}, ${animal.age}, ${animal.fullMeta.split(', ').pop()}, w schronisku od: ${details.stay}</p>
+        <p class="profile-meta">Rasa: ${animal.breed}</p>
+        <div class="profile-tags">${details.tags.map(tag => `<span>${tag}</span>`).join('')}</div>
+        <p class="profile-description">${details.description}</p>
+        <div class="profile-traits">
+          ${traits.map((label, i) => {
+            const [value, text] = details.traits[i];
+            return `<div class="profile-trait"><strong>${label}</strong><meter min="0" max="100" value="${value}" aria-label="${label}: ${text}"></meter><span>${text}</span></div>`;
+          }).join('')}
+        </div>
+        <div class="choices profile-actions">
+          <a class="btn btn--primary" href="application.html?animal=${animal.id}${fromMatch ? '&from=match' : ''}">Wypełnij formularz adopcyjny</a>
+          <a class="btn btn--outline-primary" href="behavior.html?animal=${animal.id}">Umów spotkanie</a>
+        </div>
+      </section>
+    </div>`;
+
+  const mainImg = root.querySelector('#profile-main-img');
+  root.querySelectorAll('[data-photo]').forEach(btn => {
+    btn.onclick = () => {
+      const i = Number(btn.dataset.photo);
+      mainImg.src = `assets/images/${animal.id}-${i}.webp`;
+      mainImg.alt = `${animal.name} — ${scenes[i]}`;
+      root.querySelectorAll('[data-photo]').forEach(b => b.setAttribute('aria-pressed', b === btn));
+    };
+  });
 }
+
 // Scores are illustrative, not adoption eligibility decisions.
 function matchScore(item, answers) { if (MATCH_QUESTIONS.some(q => !Number.isInteger(item[q.key]))) return -1; return Math.round(100 * MATCH_QUESTIONS.reduce((sum,q) => { const diff = Number(answers[q.key]) - item[q.key]; return sum + (q.key === 'energy' ? 1 - Math.abs(diff)/2 : diff >= 0 ? 1 : 1 + diff/2); },0)/MATCH_QUESTIONS.length); }
 function renderMatch(root) {

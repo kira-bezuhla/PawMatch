@@ -18,7 +18,7 @@ function renderFeaturedAnimals() {
       (animal) => `
       <article class="animal-card" data-animal-id="${animal.id}">
         <a href="${ROUTES.animal}?animal=${animal.id}" class="animal-card__banner animal-card__banner--${animal.theme}">
-          ${animal.name}
+          <img src="assets/images/${animal.id}-0.webp" alt="${animal.name}" loading="lazy" />
         </a>
         <div class="animal-card__body">
           <h3 class="animal-card__name">${animal.name}</h3>
