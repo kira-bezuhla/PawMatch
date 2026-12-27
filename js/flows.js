@@ -23,7 +23,7 @@ function missing(root) { root.innerHTML = heading(tr('catalog.missing')) + back(
 function renderCatalog(root) {
   const groups = [
     ['species', tr('catalog.species'), ['Pies', 'Kot', 'Inne']],
-    ['ageGroup', tr('catalog.ageGroup'), ['Szczenię / kocię', 'Dorosły', 'Senior']],
+    ['ageGroup', tr('catalog.ageGroup'), ['Młody', 'Dorosły', 'Senior']],
     ['gender', tr('catalog.gender'), ['samiec', 'samica']],
     ['size', tr('catalog.size'), ['Mały', 'Średni', 'Duży']],
     ['activity', tr('catalog.activity'), ['Spokojny', 'Umiarkowany', 'Energiczny']]
@@ -277,7 +277,133 @@ function renderDonate(root) {
   window.addEventListener('langchange', render);
 }
 
-const pages = { adopt: renderCatalog, animal: renderAnimal, application: renderApplication, match: renderMatch, behavior: renderBehavior, donate: renderDonate };
+function renderContact(root) {
+  const topics = [
+    ['adoption', 'contact.topic.adoption'],
+    ['care', 'contact.topic.care'],
+    ['volunteer', 'contact.topic.volunteer'],
+    ['other', 'contact.topic.other']
+  ];
+  let activeTopic = 'adoption';
+
+  function renderForm() {
+    return `
+      <h2>${tr('contact.form.title')}</h2>
+      <form id="contact-form" class="contact-form">
+        <div class="contact-topics">
+          <span class="contact-topics__label">${tr('contact.form.topic')}</span>
+          <div class="contact-topics__list" role="group" aria-label="${tr('contact.form.topic')}">
+            ${topics.map(([id, key]) => `
+              <button type="button" class="contact-topic ${activeTopic === id ? 'contact-topic--active' : ''}" data-topic="${id}" aria-pressed="${activeTopic === id}">
+                ${tr(key)}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+        <input type="text" name="name" placeholder="${tr('contact.form.name')}" aria-label="${tr('contact.form.name')}" required>
+        <input type="email" name="email" placeholder="${tr('contact.form.email')}" aria-label="${tr('contact.form.email')}" required>
+        <textarea name="message" rows="5" placeholder="${tr('contact.form.message')}" aria-label="${tr('contact.form.message')}" required></textarea>
+        <div class="contact-form__footer">
+          <button type="submit" class="btn btn--blue-pill">${tr('contact.form.send')}</button>
+        </div>
+      </form>
+    `;
+  }
+
+  root.innerHTML = `
+    <div class="contact-layout">
+      <section class="contact-info">
+        <h1 class="section-title">${tr('contact.title')}</h1>
+
+        <a href="tel:124299241" class="contact-card">
+          <span class="contact-card__icon contact-card__icon--red" aria-hidden="true">T</span>
+          <span class="contact-card__body">
+            <span class="contact-card__label">${tr('contact.phone')}</span>
+            <strong class="contact-card__value">12 429 92 41</strong>
+          </span>
+        </a>
+
+        <a href="mailto:kontakt@pawmatch.pl" class="contact-card">
+          <span class="contact-card__icon contact-card__icon--blue" aria-hidden="true">@</span>
+          <span class="contact-card__body">
+            <span class="contact-card__label">${tr('contact.email')}</span>
+            <strong class="contact-card__value">kontakt@pawmatch.pl</strong>
+          </span>
+        </a>
+
+        <div class="contact-card">
+          <span class="contact-card__icon contact-card__icon--green" aria-hidden="true">A</span>
+          <span class="contact-card__body">
+            <span class="contact-card__label">${tr('contact.address')}</span>
+            <strong class="contact-card__value">ul. Rybna 3, 30-254 Kraków</strong>
+          </span>
+        </div>
+
+        <div class="contact-hours">
+          <strong class="contact-hours__title">${tr('contact.hours.title')}</strong>
+          <div class="contact-hours__row">
+            <span>${tr('contact.hours.daily')}</span>
+            <strong>7:00 – 19:00</strong>
+          </div>
+          <div class="contact-hours__row">
+            <span>${tr('contact.hours.emergency')}</span>
+            <strong>${tr('contact.hours.247')}</strong>
+          </div>
+        </div>
+
+        <a href="behavior.html" class="btn btn--blue-pill contact-behavior-btn">
+          ${tr('contact.behaviorBtn')}
+        </a>
+      </section>
+
+      <section class="contact-form-panel" id="contact-form-box">
+        ${renderForm()}
+      </section>
+
+      <section class="contact-map-panel" aria-label="Mapa dojazdu">
+        <iframe
+          class="contact-map__iframe"
+          title="PawMatch — ul. Rybna 3, 30-254 Kraków"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=19.8520%2C50.0410%2C19.8790%2C50.0530&layer=mapnik&marker=50.0469%2C19.8655">
+        </iframe>
+        <a class="contact-map__badge" href="https://www.openstreetmap.org/?mlat=50.0469&mlon=19.8655#map=16/50.0469/19.8655" target="_blank" rel="noopener">
+          Kraków · ${tr('contact.map.open')} ↗
+        </a>
+      </section>
+    </div>
+  `;
+
+  const box = root.querySelector('#contact-form-box');
+  box.addEventListener('click', e => {
+    const topicBtn = e.target.closest('[data-topic]');
+    if (topicBtn) {
+      activeTopic = topicBtn.dataset.topic;
+      box.querySelectorAll('[data-topic]').forEach(btn => {
+        const active = btn.dataset.topic === activeTopic;
+        btn.classList.toggle('contact-topic--active', active);
+        btn.setAttribute('aria-pressed', active);
+      });
+    }
+    if (e.target.closest('#contact-reset')) {
+      box.innerHTML = renderForm();
+    }
+  });
+
+  box.addEventListener('submit', e => {
+    e.preventDefault();
+    box.innerHTML = `
+      <div class="contact-sent">
+        <h2>${tr('contact.form.sentTitle')}</h2>
+        <p>${tr('contact.form.sentText')}</p>
+        <button type="button" id="contact-reset" class="btn btn--blue-pill">${tr('contact.form.sendAnother')}</button>
+      </div>
+    `;
+  });
+}
+
+const pages = { adopt: renderCatalog, animal: renderAnimal, application: renderApplication, match: renderMatch, behavior: renderBehavior, donate: renderDonate, contact: renderContact };
 Object.entries(pages).forEach(([id, render]) => {
   const root = document.getElementById(`${id}-page`);
   if (root) {

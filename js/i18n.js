@@ -195,7 +195,31 @@ const I18N = {
     'donate.tax.goal.general': 'Utrzymanie zwierząt',
     'donate.tax.goal.animal': 'Leczenie:',
     'donate.tax.step1': '<strong>Wpisz KRS</strong> w rocznym zeznaniu podatkowym (PIT) w rubryce o 1,5% dla OPP.',
-    'donate.tax.step2': '<strong>Wpisz kwotę</strong> wyliczoną w zeznaniu i dodaj cel szczegółowy.'
+    'donate.tax.step2': '<strong>Wpisz kwotę</strong> wyliczoną w zeznaniu i dodaj cel szczegółowy.',
+
+    'contact.title': 'Kontakt',
+    'contact.phone': 'Telefon',
+    'contact.email': 'E-mail',
+    'contact.address': 'Adres',
+    'contact.hours.title': 'Godziny otwarcia',
+    'contact.hours.daily': 'Codziennie (pn–nd, święta)',
+    'contact.hours.emergency': 'Telefon alarmowy',
+    'contact.hours.247': 'całą dobę',
+    'contact.behaviorBtn': 'Zapisać się na konsultację behawioralną',
+    'contact.form.title': 'Napisz do nas',
+    'contact.form.topic': 'Temat',
+    'contact.topic.adoption': 'Adopcja',
+    'contact.topic.care': 'Opieka',
+    'contact.topic.volunteer': 'Wolontariat',
+    'contact.topic.other': 'Inne',
+    'contact.form.name': 'Imię i nazwisko',
+    'contact.form.email': 'E-mail',
+    'contact.form.message': 'Twoja wiadomość',
+    'contact.form.send': 'Wyślij wiadomość',
+    'contact.form.sentTitle': 'Wiadomość wysłana!',
+    'contact.form.sentText': 'Dziękujemy za kontakt. Odpowiemy najszybciej jak to możliwe.',
+    'contact.form.sendAnother': 'Wyślij kolejną wiadomość',
+    'contact.map.open': 'Otwórz większą mapę',
   },
   en: {
     'emergency.label': 'Animal in danger? Call immediately:',
@@ -392,14 +416,38 @@ const I18N = {
     'donate.tax.goal.general': 'Animal care',
     'donate.tax.goal.animal': 'Treatment:',
     'donate.tax.step1': '<strong>Enter the KRS number</strong> in your annual tax return (PIT) in the 1.5% OPP section.',
-    'donate.tax.step2': '<strong>Enter the calculated amount</strong> and add the specific purpose.'
+    'donate.tax.step2': '<strong>Enter the calculated amount</strong> and add the specific purpose.',
+
+    'contact.title': 'Contact',
+    'contact.phone': 'Phone',
+    'contact.email': 'E-mail',
+    'contact.address': 'Address',
+    'contact.hours.title': 'Opening hours',
+    'contact.hours.daily': 'Daily (Mon–Sun, holidays)',
+    'contact.hours.emergency': 'Emergency hotline',
+    'contact.hours.247': '24/7',
+    'contact.behaviorBtn': 'Book a behavioral consultation',
+    'contact.form.title': 'Write to us',
+    'contact.form.topic': 'Topic',
+    'contact.topic.adoption': 'Adoption',
+    'contact.topic.care': 'Care',
+    'contact.topic.volunteer': 'Volunteering',
+    'contact.topic.other': 'Other',
+    'contact.form.name': 'Full name',
+    'contact.form.email': 'E-mail',
+    'contact.form.message': 'Your message',
+    'contact.form.send': 'Send message',
+    'contact.form.sentTitle': 'Message sent!',
+    'contact.form.sentText': 'Thank you for reaching out. We will get back to you as soon as possible.',
+    'contact.form.sendAnother': 'Send another message',
+    'contact.map.open': 'Open larger map',
   }
 };
 
 // Direct value translations for data.js terms, Match questions & form options
 const I18N_VALUES_EN = {
   'Pies': 'Dog', 'Kot': 'Cat', 'Inne': 'Other', 'Królik': 'Rabbit',
-  'Szczenię / kocię': 'Puppy / kitten', 'Dorosły': 'Adult', 'Senior': 'Senior',
+  'Młody': 'Junior', 'Dorosły': 'Adult', 'Senior': 'Senior',
   'samiec': 'male', 'samica': 'female', 'Samiec': 'Male', 'Samica': 'Female',
   'Mały': 'Small', 'Średni': 'Medium', 'Duży': 'Large',
   'mały': 'small', 'mała': 'small', 'średni': 'medium', 'średnia': 'medium', 'duży': 'large',
@@ -521,7 +569,7 @@ function applyTranslations() {
     ['.main-nav a[href="#care"]', 'nav.care'],
     ['.main-nav a[href="#volunteer"]', 'nav.volunteer'],
     ['.main-nav a[href="donate.html"], .main-nav a[href="#donate"]', 'nav.donate'],
-    ['.main-nav a[href="behavior.html"]', 'nav.contact']
+    ['.main-nav a[href="contact.html"], .main-nav a[href="behavior.html"]', 'nav.contact']
   ];
   map.forEach(([selector, key]) => {
     const el = document.querySelector(selector);

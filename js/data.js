@@ -95,7 +95,7 @@ const ANIMALS_DATA = [
     name: 'Puszek',
     species: 'Kot',
     age: '6 mies.',
-    ageGroup: 'Szczenię / kocię',
+    ageGroup: 'Młody',
     gender: 'samiec',
     size: 'Mały',
     activity: 'Energiczny',
