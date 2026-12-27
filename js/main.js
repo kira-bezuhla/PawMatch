@@ -2,6 +2,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   renderFeaturedAnimals();
   bindPrototypeActions();
+  window.addEventListener('langchange', renderFeaturedAnimals);
 });
 
 /**
@@ -12,6 +13,8 @@ function renderFeaturedAnimals() {
   if (!grid || typeof ANIMALS_DATA === 'undefined') return;
 
   const featured = ANIMALS_DATA.filter((animal) => animal.featured);
+  const tr = key => (typeof t === 'function' ? t(key) : key);
+  const trAnimal = (a, f) => (typeof tAnimal === 'function' ? tAnimal(a, f) : a[f]);
 
   grid.innerHTML = featured
     .map(
@@ -23,9 +26,9 @@ function renderFeaturedAnimals() {
         <div class="animal-card__body">
           <h3 class="animal-card__name">${animal.name}</h3>
           <div class="animal-card__footer">
-            <span class="animal-card__meta">${animal.shortMeta}</span>
+            <span class="animal-card__meta">${trAnimal(animal, 'shortMeta')}</span>
             <a href="${ROUTES.animal}?animal=${encodeURIComponent(animal.id)}" class="btn btn--chip">
-              Więcej
+              ${tr('common.more')}
             </a>
           </div>
         </div>

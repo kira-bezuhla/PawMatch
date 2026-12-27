@@ -49,13 +49,13 @@
       <div class="container">
         <div class="hero__box">
           <div class="hero__content">
-            <h1 id="hero-title" class="hero__title">Znajdź swojego przyjaciela</h1>
-            <p class="hero__subtitle">
+            <h1 id="hero-title" class="hero__title" data-i18n="home.hero.title">Znajdź swojego przyjaciela</h1>
+            <p class="hero__subtitle" data-i18n="home.hero.subtitle">
               Setki psów i kotów czekają na dom. Odpowiedz na kilka pytań, a pomożemy Ci znaleźć idealną parę.
             </p>
             <div class="hero__actions">
-              <a href="adopt.html" class="btn btn--primary">Przeglądaj zwierzaki</a>
-              <a href="match.html" class="btn btn--outline-primary">
+              <a href="adopt.html" class="btn btn--primary" data-i18n="home.hero.browse">Przeglądaj zwierzaki</a>
+              <a href="match.html" class="btn btn--outline-primary" data-i18n="home.hero.quiz">
                 Rozpocznij quiz dopasowania (Match)
               </a>
             </div>
@@ -84,8 +84,8 @@
         <!-- Left column: Featured animals -->
         <div class="featured-section">
           <div class="section-header">
-            <h2 class="section-title">Polecane zwierzaki</h2>
-            <a href="adopt.html" class="section-link">Zobacz wszystkie</a>
+            <h2 class="section-title" data-i18n="home.featured.title">Polecane zwierzaki</h2>
+            <a href="adopt.html" class="section-link" data-i18n="home.featured.all">Zobacz wszystkie</a>
           </div>
 
           <div class="featured-grid" id="featured-animals-grid">
@@ -95,34 +95,38 @@
 
         <!-- Right column: Quick actions -->
         <aside class="quick-actions" aria-labelledby="quick-actions-title">
-          <h2 id="quick-actions-title" class="section-title">Szybkie akcje</h2>
+          <h2 id="quick-actions-title" class="section-title" data-i18n="home.quick.title">Szybkie akcje</h2>
 
           <div class="quick-actions__list">
             <a href="behavior.html" class="action-card">
               <span class="action-card__badge action-card__badge--green">B</span>
-              <span class="action-card__body"><strong class="action-card__title">Umów konsultację behawioralną</strong><span class="action-card__desc">Pomoc w problemach z zachowaniem</span></span>
+              <span class="action-card__body">
+                <strong class="action-card__title" data-i18n="home.quick.behavior.title">Umów konsultację behawioralną</strong>
+                <span class="action-card__desc" data-i18n="home.quick.behavior.desc">Pomoc w problemach z zachowaniem</span>
+              </span>
             </a>
+
             <button type="button" class="action-card" data-quick="volunteer">
               <span class="action-card__badge action-card__badge--green">W</span>
               <span class="action-card__body">
-                <strong class="action-card__title">Dołącz do grona</strong>
-                <span class="action-card__desc">Spacery, opieka, transport</span>
+                <strong class="action-card__title" data-i18n="home.quick.volunteer.title">Dołącz do grona</strong>
+                <span class="action-card__desc" data-i18n="home.quick.volunteer.desc">Spacery, opieka, transport</span>
               </span>
             </button>
 
             <a href="donate.html" class="action-card">
               <span class="action-card__badge action-card__badge--red">D</span>
               <span class="action-card__body">
-                <strong class="action-card__title">Przekaż darowiznę</strong>
-                <span class="action-card__desc">Karma, leczenie, schronienie</span>
-            </span>
+                <strong class="action-card__title" data-i18n="home.quick.donate.title">Przekaż darowiznę</strong>
+                <span class="action-card__desc" data-i18n="home.quick.donate.desc">Karma, leczenie, schronienie</span>
+              </span>
             </a>
 
             <button type="button" class="action-card" data-quick="shelters">
               <span class="action-card__badge action-card__badge--yellow">S</span>
               <span class="action-card__body">
-                <strong class="action-card__title">Inne schroniska</strong>
-                <span class="action-card__desc">Znajdź pomoc w okolicy</span>
+                <strong class="action-card__title" data-i18n="home.quick.shelters.title">Inne schroniska</strong>
+                <span class="action-card__desc" data-i18n="home.quick.shelters.desc">Znajdź pomoc w okolicy</span>
               </span>
             </button>
           </div>
@@ -131,6 +135,7 @@
     </section>
   </main>
 
+  <script src="js/i18n.js"></script>
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
 </body>

@@ -958,3 +958,28 @@
 .profile-thumb[aria-pressed="true"] {
   border-color: var(--color-primary);
 }
+
+/* Language switcher (PL / EN) */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  padding: 2px;
+  flex-shrink: 0;
+}
+
+.lang-switch__btn {
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: var(--color-text-muted);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.lang-switch__btn--active {
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+}
