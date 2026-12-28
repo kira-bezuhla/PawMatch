@@ -77,23 +77,34 @@ PawMatch/
 - Outcome screens for standard requests, unavailable appointments, waiting list, manual assessment and veterinary recommendations.
 - Urgent situations display a warning and disable submission. Appointment requests can be edited or cancelled in the interface.
 
+### `donate.html` — Support Us / Donations
+- Configurable donation goal (general care or a specific pet's treatment), payment frequency (one-time or monthly) and preset or custom PLN amounts.
+- Three live-updating payment tabs: Bank transfer (with one-click copy), QR Code (scannable Polish ZBP-standard QR code generated via qrcode-generator), and 1.5% tax (KRS details and PIT steps).
+- Displays a standing-order note on the Bank transfer and QR Code tabs when Monthly is selected, clarifying that recurring transfers must be enabled manually in the banking app.
+
+### `contact.html` — Contact
+- Contact cards (phone, email, address), daily opening hours with 24/7 emergency hotline info and a link to behavioral consultation.
+- Interactive message form with selectable topics, validation and confirmation state.
+- Embedded Google Maps view with a link to open a larger map.
+
 ---
 
 ## Styling & Architecture Conventions
 
 ### 1. CSS Load Order
-Every HTML page loads stylesheets in the following order inside `<head>`:
+Every HTML page loads **Plus Jakarta Sans**, the favicon (`assets/images/logo.png`), and stylesheets in the following order inside `<head>`:
 1. `css/reset.css` — normalizes browser defaults.
 2. `css/variables.css` — defines `:root` custom properties.
 3. `css/style.css` — styles shared components and page-specific layouts.
 
 ### 2. Design Tokens (`css/variables.css`)
 Prefer existing tokens instead of hardcoding new colors, font sizes or border radii:
-- **Brand & Actions:** `--color-primary`, `--color-primary-hover`, `--color-primary-soft`
-- **Emergency / Alerts:** `--color-danger`, `--color-danger-dark`
+- **Brand & Actions:** `--color-primary`, `--color-primary-hover`, `--color-primary-soft`, `--color-hero-bg`
+- **Emergency / Alerts:** `--color-danger`, `--color-danger-dark`, `--color-danger-soft`
+- **Info Panels:** `--color-info-soft`, `--color-info-border`
 - **Surfaces & Text:** `--color-bg-page`, `--color-bg-surface`, `--color-border`, `--color-text-main`, `--color-text-muted`
 - **Card Placeholder Themes:** `--card-yellow-*`, `--card-peach-*`, `--card-mint-*`
-- **Layout & Shape:** `--container-max`, `--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-pill`
+- **Typography & Layout:** `--font-sans`, `--font-size-*`, `--container-max`, `--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-pill`
 
 ### 3. Naming Convention
 Classes follow a simplified **BEM-like** convention (`block__element--modifier`):
@@ -102,37 +113,44 @@ Classes follow a simplified **BEM-like** convention (`block__element--modifier`)
 - **Modifier:** `.animal-card__banner--yellow`, `.btn--primary`, `.main-nav__link--active`
 
 ### 4. Shared Layout
-The header, emergency bar, buttons and cards use shared styles. All six navigation links remain on one row; on narrow screens the navigation can move below the logo and scroll horizontally. The Contact link is labeled `Kontakt`.
+The header, emergency bar, language switcher, buttons and cards use shared styles. All six navigation links stay on one row on desktop and wrap cleanly on narrower screens. Active link highlighting (`main-nav__link--active`) and the subpage *Back to home* link are managed automatically in JavaScript.
 
 ---
 
-## JavaScript & Mock Data
+## JavaScript, i18n & Mock Data
+
+### js/i18n.js
+- Supports Polish (`pl`, default) and English (`en`), persisting the choice in `localStorage` (`pawmatch.lang`).
+- Injects the PL/EN switcher into the header, translates static markup (`data-i18n`), and exposes `t()`, `tVal()`, and `tAnimal()` for dynamic views.
+- Dispatches a `langchange` event so pages re-render immediately without reload.
 
 ### `js/data.js`
 Acts as a lightweight local database:
-- `ANIMALS_DATA`: ten animal objects containing identification, catalog attributes, descriptions, placeholder themes and Match requirements.
-- `ANIMAL_DETAILS`: additional breed and care attributes for the original animals.
-- `PROFILE_DETAILS`: shelter stay, extended descriptions and four characteristic values; combined with status tags into each animal's `profile` object.
+- `ANIMALS_DATA`: ten animal objects containing identification, catalog attributes, descriptions, fallback themes and Match requirements.
+- `ANIMAL_DETAILS` & `PROFILE_DETAILS`: extended breed, stay, description and characteristic values combined into each animal's `profile` object.
 - `MATCH_QUESTIONS`: shared question keys, labels and answer options used by Match and the adoption form.
-- `ROUTES`: centralized paths for all six HTML pages.
+- `DONATION_CONFIG`: recipient, test IBAN, KRS details, preset amounts and featured pets for treatment donations.
+- `ROUTES`: centralized paths for all HTML pages.
 
-When adding an animal, provide a unique ID, catalog attributes, Match requirements and a corresponding entry in `PROFILE_DETAILS`. Profile meter values are separate from Match scores.
+When adding an animal, provide a unique ID, catalog attributes, Match requirements a PROFILE_DETAILS entry, four .webp photos (<id>-0.webp to <id>-3.webp), and English translations in js/i18n.js.
 
 ### `js/main.js`
-- Renders animals marked `featured: true` into `#featured-animals-grid`.
-- Links featured cards to the shared animal profile.
-- Binds placeholder handlers for remaining unimplemented actions, including found animal reporting.
+- `highlightActiveNav()` & `mountBackHomeLink()` — manage active navigation state and consistent subpage navigation.
+- `renderFeaturedAnimals()` — renders the home page animal carousel (#featured-animals-carousel)
+- `startHeroRotation()` & `startPhotoRotation()` — rotate shelter hero and pet card photos without flashing.
+- `bindPrototypeActions()` — handles placeholder flows (found animal reporting, volunteering) and partner shelter info.
 
 ### `js/flows.js`
 - `renderCatalog()` — generates filters, cards and search results.
-- `renderAnimal()` — renders the selected profile and interactive gallery.
+- `renderAnimal()` — renders the selected profile and interactive photo gallery.
 - `matchScore()` / `renderMatch()` — calculates compatibility and manages the questionnaire and results.
 - `renderApplication()` / `reviewForm()` — generates the adoption form, review and confirmation.
 - `renderBehavior()` — manages consultation validation, prefilled fields and outcome screens.
-- Shared helpers manage URL parameters, form values, navigation and session state. Page renderers are selected using the corresponding main element ID.
+- `renderDonate()` — manages donation configuration, clipboard copy, standing-order notices and dynamic ZBP QR generation.
+- `renderContact()` — renders contact cards, message form, confirmation state and embedded map.
 
 ### Script Load Order
-Scripts are loaded at the bottom of `<body>`: `data.js`, then `main.js`, followed by `flows.js` on the five subpages. The home page only requires the first two scripts.
+Scripts are loaded at the bottom of `<body>`: `i18n.js`, `data.js`, `main.js`, followed by `flows.js` on subpages (`donate.html` also loads `qrcode-generator` before `flows.js`).
 
 ---
 
@@ -150,7 +168,9 @@ Completed answers are stored in `sessionStorage` under `pawmatch.answers`. The `
 
 | Scenario | Expected behavior |
 | --- | --- |
-| Featured or catalog animal selected | Shared profile opens with the correct animal ID |
+| Carousel or catalog animal selected | Shared profile opens with the correct animal ID and gallery |
+| PL / EN language switch | All static and dynamic texts update and persist across reloads |
+| Navigation between pages | Active underline moves automatically to the current section |
 | Species and breed filters selected | Breed choices and result count update |
 | No catalog results | Empty-result message appears |
 | Invalid animal ID | Error message and catalog link appear |
@@ -165,7 +185,10 @@ Completed answers are stored in `sessionStorage` under `pawmatch.answers`. The `
 | Problem type Nie wiem or Inne | Manual assessment outcome |
 | Sunday or 12:00 selected with a date | Unavailable appointment and alternative/waiting-list options |
 | Standard consultation request | Summary with edit and cancellation options |
-| Narrow viewport | Responsive layout and horizontally scrollable navigation when needed |
+| Donation options changed | Summary, transfer title and ZBP QR code update live |
+| Monthly donation selected | Standing-order notice appears on transfer and QR tabs |
+| Contact form submitted | Confirmation screen appears with option to send another message |
+| Narrow viewport | Responsive layout and wrapped/scrollable navigation |
 
 ---
 
@@ -173,6 +196,6 @@ Completed answers are stored in `sessionStorage` under `pawmatch.answers`. The `
 
 - Animal data, health tags, characteristic meters and Match scores are fictional and intended for interface testing.
 - Appointment availability rules (Sunday and 12:00) and the 70% Match threshold are illustrative. No actual availability or medical assessment is performed.
-- Forms are client-side only: no submissions, bookings, emails or SMS are sent. Contact details are not persisted; only Match answers are stored in the browser session. Confirmation text represents the intended service experience.
-- Photos are represented by pastel placeholders. The asset directories are currently empty.
-- Care, volunteering, donations, found animal reporting and partner shelter modules are outside the implemented scope. Separate appointment scheduling, calendar export and veterinary referral downloads are not implemented.
+- Forms (adoption, behavioral consultation, contact) are client-side only: no submissions, bookings, emails or SMS are sent. Only Match answers (`sessionStorage`) and language preference (`localStorage`) are persisted in the browser.
+- The donation QR code follows the Polish ZBP transfer standard using a test IBAN so banking apps can preview the transfer summary without allowing actual funds to be sent. Static QR codes do not support automatic recurring transfers.
+- Pet care / hotel subpage, volunteering and found animal reporting modules are outside the currently implemented scope. Separate appointment scheduling, calendar export and veterinary referral downloads are not implemented.
