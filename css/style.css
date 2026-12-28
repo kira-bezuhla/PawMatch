@@ -1319,6 +1319,20 @@
   font-size: var(--font-size-xs);
 }
 
+.donate-monthly-note {
+  background-color: var(--color-bg-page);
+  border-left: 3px solid #6096f6;
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: var(--font-size-xs);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.donate-monthly-note strong {
+  color: var(--color-text-main);
+}
+
 .donate-tax-hero {
   align-items: center;
   gap: 16px;

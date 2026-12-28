@@ -184,8 +184,8 @@ ROUTES.donate = 'donate.html';
 // Organization details for the donation module
 const DONATION_CONFIG = {
   organization: 'Fundacja PawMatch',
-  recipient: 'Fundacja PawMatch, ul. Przykładowa 1, 30-001 Kraków',
-  iban: 'PL 12 3456 7890 0000 0000 1234 5678',
+  recipient: 'Fundacja PawMatch, ul. Tyniecka 190, 30-376 Kraków',
+  iban: 'PL41 9999 9999 0000 0000 0000 0000',
   krs: '0000123456',
   amounts: [20, 50, 100],
   petIds: ['burek', 'fafik', 'mruczka']

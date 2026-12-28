@@ -220,7 +220,33 @@ function renderDonate(root) {
   };
   const getTaxGoal = () => (state.goal === 'animal' ? `${tr('donate.tax.goal.animal')} ${getSelectedPet().name}` : tr('donate.tax.goal.general'));
 
-  const qrSvg = `<svg class="donate-qr__svg" viewBox="0 0 120 120" role="img" aria-label="${tr('donate.tab.qr')}"><rect width="120" height="120" fill="#ffffff" rx="8"/><g fill="#111827"><path d="M10 10h34v34H10zm6 6v22h22V16zm6 6h10v10H22z"/><path d="M76 10h34v34H76zm6 6v22h22V16zm6 6h10v10H88z"/><path d="M10 76h34v34H10zm6 6v22h22V82zm6 6h10v10H22z"/><rect x="52" y="10" width="8" height="8"/><rect x="64" y="16" width="6" height="12"/><rect x="52" y="26" width="10" height="8"/><rect x="52" y="40" width="8" height="10"/><rect x="10" y="52" width="12" height="8"/><rect x="28" y="52" width="8" height="8"/><rect x="42" y="52" width="16" height="8"/><rect x="64" y="48" width="10" height="12"/><rect x="80" y="52" width="12" height="8"/><rect x="98" y="52" width="12" height="10"/><rect x="18" y="64" width="14" height="6"/><rect x="48" y="66" width="12" height="8"/><rect x="68" y="66" width="10" height="10"/><rect x="84" y="66" width="10" height="8"/><rect x="52" y="80" width="8" height="12"/><rect x="64" y="82" width="12" height="8"/><rect x="82" y="80" width="12" height="12"/><rect x="100" y="76" width="10" height="14"/><rect x="52" y="98" width="14" height="12"/><rect x="72" y="96" width="10" height="14"/><rect x="88" y="98" width="22" height="12"/></g></svg>`;
+  const normalizeQrText = (text, maxLen) =>
+    String(text || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/ł/g, 'l')
+      .replace(/Ł/g, 'L')
+      .replace(/\|/g, ' ')
+      .trim()
+      .slice(0, maxLen);
+
+  function buildTransferQrSvg(amount) {
+    if (typeof qrcode === 'undefined') return '';
+    const nrb = String(DONATION_CONFIG.iban || '').replace(/[^0-9]/g, '').slice(-26);
+    const grosze = amount > 0 ? String(Math.round(amount * 100)).padStart(6, '0') : '';
+    const recipient = normalizeQrText(DONATION_CONFIG.recipient, 20);
+    const title = normalizeQrText(getTransferTitle(), 32);
+
+    // Polski standard przelewów QR (ZBP)
+    const payload = `|PL|${nrb}|${grosze}|${recipient}|${title}|||`;
+    const qr = qrcode(0, 'M');
+    qr.addData(payload);
+    qr.make();
+
+    return qr
+      .createSvgTag({ cellSize: 4, margin: 2, scalable: true })
+      .replace('<svg ', `<svg class="donate-qr__svg" role="img" aria-label="${tr('donate.tab.qr')}" `);
+  }
 
   function copyRow(label, value, copyable = true) {
     return `<div class="donate-card"><div class="donate-card__content"><span class="donate-card__label">${label}</span><strong class="donate-card__value">${value}</strong></div>${copyable ? `<button type="button" class="btn btn--copy" data-copy="${value.replace(/"/g, '&quot;')}">${tr('donate.copy')}</button>` : ''}</div>`;
@@ -229,11 +255,15 @@ function renderDonate(root) {
   function renderRightPanel() {
     const amount = getActiveAmount();
     const amountText = amount > 0 ? `${amount} zł${state.frequency === 'monthly' ? ` ${tr('donate.perMonth')}` : ''}` : tr('donate.enterAmount');
+    const monthlyNote = state.frequency === 'monthly'
+      ? `<p class="donate-monthly-note">${tr('donate.monthlyNote')}</p>`
+      : '';
+
     let body = '';
     if (state.method === 'transfer') {
-      body = `<div class="donate-card donate-card--summary"><span>${tr('donate.yourDonation')} <strong>${amountText}</strong></span></div>${copyRow(tr('donate.recipient'), DONATION_CONFIG.recipient)}${copyRow(tr('donate.iban'), DONATION_CONFIG.iban)}${copyRow(tr('donate.transferTitle'), getTransferTitle())}`;
+      body = `<div class="donate-card donate-card--summary"><span>${tr('donate.yourDonation')} <strong>${amountText}</strong></span></div>${copyRow(tr('donate.recipient'), DONATION_CONFIG.recipient)}${copyRow(tr('donate.iban'), DONATION_CONFIG.iban)}${copyRow(tr('donate.transferTitle'), getTransferTitle())}${monthlyNote}`;
     } else if (state.method === 'qr') {
-      body = `<div class="donate-card donate-card--summary"><span>${tr('donate.yourDonation')} <strong>${amountText}</strong></span></div><div class="donate-qr"><div class="donate-qr__box">${qrSvg}</div><div class="donate-qr__info"><h3>${tr('donate.qr.title')}</h3><p>${tr('donate.qr.desc')}</p><p class="donate-qr__note">${tr('donate.qr.note')}</p></div></div>`;
+      body = `<div class="donate-card donate-card--summary"><span>${tr('donate.yourDonation')} <strong>${amountText}</strong></span></div><div class="donate-qr"><div class="donate-qr__box">${buildTransferQrSvg(amount)}</div><div class="donate-qr__info"><h3>${tr('donate.qr.title')}</h3><p>${tr('donate.qr.desc')}</p><p class="donate-qr__note">${tr('donate.qr.note')}</p></div></div>${monthlyNote}`;
     } else {
       body = `<div class="donate-card donate-tax-hero"><strong class="donate-tax-hero__percent">1,5%</strong><p>${tr('donate.tax.desc')}</p></div>${copyRow(tr('donate.tax.org'), DONATION_CONFIG.organization, false)}${copyRow(tr('donate.tax.krs'), DONATION_CONFIG.krs)}${copyRow(tr('donate.tax.goal'), getTaxGoal())}<ol class="donate-steps"><li><span>1</span><p>${tr('donate.tax.step1')}</p></li><li><span>2</span><p>${tr('donate.tax.step2')}</p></li></ol>`;
     }
