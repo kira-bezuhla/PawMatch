@@ -12,10 +12,10 @@ const I18N = {
     'nav.report': 'Zgłoś znalezione zwierzę',
 
     'home.hero.title': 'Znajdź swojego przyjaciela',
-    'home.hero.subtitle': 'Setki psów i kotów czekają na dom. Odpowiedz na kilka pytań, a pomożemy Ci znaleźć idealną parę.',
+    'home.hero.subtitle': 'Odpowiedz na kilka pytań, a pomożemy Ci znaleźć idealną parę.',
     'home.hero.browse': 'Przeglądaj zwierzaki',
     'home.hero.quiz': 'Rozpocznij quiz dopasowania (Match)',
-    'home.featured.title': 'Polecane zwierzaki',
+    'home.featured.title': 'Czekają na kochający dom',
     'home.featured.all': 'Zobacz wszystkie',
     'home.quick.title': 'Szybkie akcje',
     'home.quick.behavior.title': 'Umów konsultację behawioralną',
@@ -219,7 +219,7 @@ const I18N = {
     'contact.form.sentTitle': 'Wiadomość wysłana!',
     'contact.form.sentText': 'Dziękujemy za kontakt. Odpowiemy najszybciej jak to możliwe.',
     'contact.form.sendAnother': 'Wyślij kolejną wiadomość',
-    'contact.map.open': 'Otwórz większą mapę',
+    'contact.map.open': 'Otwórz większą mapę'
   },
   en: {
     'emergency.label': 'Animal in danger? Call immediately:',
@@ -233,10 +233,10 @@ const I18N = {
     'nav.report': 'Report a found animal',
 
     'home.hero.title': 'Find your new best friend',
-    'home.hero.subtitle': 'Hundreds of dogs and cats are waiting for a home. Answer a few questions and we will help you find your ideal match.',
+    'home.hero.subtitle': 'Answer a few questions and we will help you find your ideal match.',
     'home.hero.browse': 'Browse pets',
     'home.hero.quiz': 'Start the Match quiz',
-    'home.featured.title': 'Featured pets',
+    'home.featured.title': 'Waiting for a loving home',
     'home.featured.all': 'View all',
     'home.quick.title': 'Quick actions',
     'home.quick.behavior.title': 'Book a behavioral consultation',
@@ -440,7 +440,7 @@ const I18N = {
     'contact.form.sentTitle': 'Message sent!',
     'contact.form.sentText': 'Thank you for reaching out. We will get back to you as soon as possible.',
     'contact.form.sendAnother': 'Send another message',
-    'contact.map.open': 'Open larger map',
+    'contact.map.open': 'Open larger map'
   }
 };
 

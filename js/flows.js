@@ -11,8 +11,8 @@ const readAnswers = () => { try { return JSON.parse(sessionStorage.getItem('pawm
 const saveAnswers = answers => sessionStorage.setItem('pawmatch.answers', JSON.stringify(answers));
 const heading = (title, subtitle = '') => `<h1 class="section-title">${title}</h1><p class="page__intro">${subtitle}</p>`;
 const options = values => values.map(value => `<option value="${value}">${trVal(value)}</option>`).join('');
-const banner = item => `<div class="animal-card__banner animal-card__banner--${item.theme}"><img src="assets/images/${item.id}-0.webp" alt="${item.name}" loading="lazy"></div>`;
-const card = (item, match = false, score = null) => `<article class="animal-card"><a href="${profileUrl(item, match)}"><span class="species-tag">${trVal(item.species)}</span>${banner(item)}</a><div class="animal-card__body"><h2>${item.name}</h2><p>${trAnimal(item, 'shortMeta')} · ${trVal(item.breed)}</p><p>${trAnimal(item, 'description')}</p>${score === null ? '' : score < 0 ? `<p class="warning">${tr('match.uncertain')}</p>` : `<strong class="match-score">${tr('match.score')} ${score}%</strong>`}<a class="btn btn--outline-primary" href="${profileUrl(item, match)}">${tr('common.more')}</a></div></article>`;
+const banner = item => `<div class="animal-card__banner animal-card__banner--${item.theme}"><img src="assets/images/${item.id}-0.webp" data-rotate-id="${item.id}" data-photo-idx="0" alt="${item.name}" loading="lazy"></div>`;
+const card = (item, match = false, score = null) => `<article class="animal-card"><a class="animal-card__link" href="${profileUrl(item, match)}"><span class="species-tag">${trVal(item.species)}</span>${banner(item)}<div class="animal-card__body"><h2>${item.name}</h2><p>${trAnimal(item, 'shortMeta')} · ${trVal(item.breed)}</p><p>${trAnimal(item, 'description')}</p>${score === null ? '' : score < 0 ? `<p class="warning">${tr('match.uncertain')}</p>` : `<strong class="match-score">${tr('match.score')} ${score}%</strong>`}<span class="btn btn--outline-primary">${tr('common.more')}</span></div></a></article>`;
 const field = (label, name, type = 'text') => `<label>${label}<input name="${name}" type="${type}" required></label>`;
 const question = (q, answers = {}) => `<fieldset><legend>${trVal(q.label)}</legend><div class="choices">${q.options.map((label, i) => `<label class="choice"><input type="radio" name="${q.key}" value="${i}" required ${String(answers[q.key]) === String(i) ? 'checked' : ''}><span>${trVal(label)}</span></label>`).join('')}</div></fieldset>`;
 const formData = form => Object.fromEntries(new FormData(form));
@@ -44,7 +44,9 @@ function renderCatalog(root) {
     const search = form.elements.search.value.toLowerCase().trim();
     const items = ANIMALS_DATA.filter(a => a.name.toLowerCase().includes(search) && [...groups.map(g => g[0]), 'breed'].every(key => !selected(key).length || selected(key).includes(a[key])));
     root.querySelector('#count').textContent = `${tr('catalog.found')} ${items.length}`;
-    root.querySelector('#catalog').innerHTML = items.map(a => card(a)).join('') || `<p>${tr('catalog.empty')}</p>`;
+    const catalog = root.querySelector('#catalog');
+    catalog.innerHTML = items.map(a => card(a)).join('') || `<p>${tr('catalog.empty')}</p>`;
+    if (typeof startPhotoRotation === 'function') startPhotoRotation(catalog);
   }
   form.addEventListener('input', e => { if (e.target.name === 'species') breeds(); update(); });
   form.addEventListener('reset', () => setTimeout(() => { breeds(); update(); }, 0));
@@ -335,7 +337,7 @@ function renderContact(root) {
           <span class="contact-card__icon contact-card__icon--green" aria-hidden="true">A</span>
           <span class="contact-card__body">
             <span class="contact-card__label">${tr('contact.address')}</span>
-            <strong class="contact-card__value">ul. Rybna 3, 30-254 Kraków</strong>
+            <strong class="contact-card__value">ul. Tyniecka 190, 30-376 Kraków</strong>
           </span>
         </div>
 
@@ -363,13 +365,13 @@ function renderContact(root) {
       <section class="contact-map-panel" aria-label="Mapa dojazdu">
         <iframe
           class="contact-map__iframe"
-          title="PawMatch — ul. Rybna 3, 30-254 Kraków"
+          title="PawMatch — ul. Tyniecka 190, 30-376 Kraków"
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
-          src="https://www.openstreetmap.org/export/embed.html?bbox=19.8520%2C50.0410%2C19.8790%2C50.0530&layer=mapnik&marker=50.0469%2C19.8655">
+          src="https://maps.google.com/maps?q=ul.%20Tyniecka%20190%2C%2030-376%20Krak%C3%B3w&t=&z=14&ie=UTF8&iwloc=&output=embed">
         </iframe>
-        <a class="contact-map__badge" href="https://www.openstreetmap.org/?mlat=50.0469&mlon=19.8655#map=16/50.0469/19.8655" target="_blank" rel="noopener">
-          Kraków · ${tr('contact.map.open')} ↗
+        <a class="contact-map__badge" href="https://www.google.com/maps/search/?api=1&query=ul.+Tyniecka+190,+30-376+Kraków" target="_blank" rel="noopener">
+          Kraków · Google Maps ↗
         </a>
       </section>
     </div>

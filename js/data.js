@@ -171,7 +171,11 @@ const PROFILE_DETAILS = {
 };
 ANIMALS_DATA.forEach(animal => {
   const [stay, description, traits] = PROFILE_DETAILS[animal.id];
-  const tags = animal.species === 'Inne' ? ['Zaszczepiony'] : animal.gender === 'samica' ? ['Zaszczepiona','Wysterylizowana','Zaczipowana'] : ['Zaszczepiony','Wykastrowany','Zaczipowany'];
+const tags = animal.species === 'Inne'
+    ? ['Zaszczepiony']
+    : animal.ageGroup === 'Młody'
+      ? (animal.gender === 'samica' ? ['Zaszczepiona', 'Zaczipowana'] : ['Zaszczepiony', 'Zaczipowany'])
+      : (animal.gender === 'samica' ? ['Zaszczepiona', 'Wysterylizowana', 'Zaczipowana'] : ['Zaszczepiony', 'Wykastrowany', 'Zaczipowany']);
   animal.profile = { stay, description, traits, tags };
 });
 

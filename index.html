@@ -44,14 +44,14 @@
   </header>
 
   <main>
-    <!-- Hero banner -->
-    <section class="hero" aria-labelledby="hero-title">
+    <!-- New Empathy-Driven Hero banner with shelter photo -->
+    <section class="hero hero--empathy" aria-labelledby="hero-title">
       <div class="container">
         <div class="hero__box">
           <div class="hero__content">
             <h1 id="hero-title" class="hero__title" data-i18n="home.hero.title">Znajdź swojego przyjaciela</h1>
             <p class="hero__subtitle" data-i18n="home.hero.subtitle">
-              Setki psów i kotów czekają na dom. Odpowiedz na kilka pytań, a pomożemy Ci znaleźć idealną parę.
+              Odpowiedz na kilka pytań, a pomożemy Ci znaleźć idealną parę.
             </p>
             <div class="hero__actions">
               <a href="adopt.html" class="btn btn--primary" data-i18n="home.hero.browse">Przeglądaj zwierzaki</a>
@@ -61,35 +61,31 @@
             </div>
           </div>
 
-          <!-- Decorative paw and circles artwork -->
-          <div class="hero__visual" aria-hidden="true">
-            <span class="hero__circle hero__circle--light"></span>
-            <span class="hero__circle hero__circle--bright"></span>
-            <span class="hero__circle hero__circle--warm"></span>
-            <svg class="hero__paw" viewBox="0 0 120 120" fill="currentColor">
-              <ellipse cx="32" cy="36" rx="11" ry="15" transform="rotate(-15 32 36)" />
-              <ellipse cx="55" cy="24" rx="11" ry="15" transform="rotate(-5 55 24)" />
-              <ellipse cx="80" cy="27" rx="11" ry="15" transform="rotate(10 80 27)" />
-              <ellipse cx="98" cy="44" rx="10" ry="14" transform="rotate(22 98 44)" />
-              <path d="M60 52 C40 52 28 68 31 85 C33 96 44 100 60 97 C76 100 87 96 89 85 C92 68 80 52 60 52 Z" />
-            </svg>
+          <div class="hero__image-wrapper">
+            <img src="assets/images/shelter-hero.jpeg" alt="Pracownicy i wolontariusze ze zwierzakami w schronisku PawMatch" class="hero__img" />
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Bottom section: Featured animals and quick actions -->
-    <section class="home-bottom" aria-label="Polecane zwierzaki i szybkie akcje">
+    <!-- Bottom section: Horizontal scrollable carousel and quick actions -->
+    <section class="home-bottom" aria-label="Zwierzaki czekające na dom i szybkie akcje">
       <div class="container home-bottom__grid">
-        <!-- Left column: Featured animals -->
+        <!-- Left column: Horizontal carousel of animals waiting for home -->
         <div class="featured-section">
           <div class="section-header">
-            <h2 class="section-title" data-i18n="home.featured.title">Polecane zwierzaki</h2>
-            <a href="adopt.html" class="section-link" data-i18n="home.featured.all">Zobacz wszystkie</a>
+            <h2 class="section-title" data-i18n="home.featured.title">Czekają na kochający dom</h2>
+            <div class="carousel-nav">
+              <button type="button" class="carousel-nav__btn carousel-nav__btn--prev" id="carousel-prev" aria-label="Poprzednie zwierzaki">←</button>
+              <button type="button" class="carousel-nav__btn carousel-nav__btn--next" id="carousel-next" aria-label="Następne zwierzaki">→</button>
+              <a href="adopt.html" class="section-link" data-i18n="home.featured.all">Zobacz wszystkie</a>
+            </div>
           </div>
 
-          <div class="featured-grid" id="featured-animals-grid">
-            <!-- Cards are rendered dynamically from js/main.js -->
+          <div class="carousel-container">
+            <div class="carousel-track" id="featured-animals-carousel">
+              <!-- Carousel cards rendered dynamically from js/main.js -->
+            </div>
           </div>
         </div>
 
