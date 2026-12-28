@@ -1,5 +1,6 @@
 // Entry point and shared prototype interactions for PawMatch
 document.addEventListener('DOMContentLoaded', () => {
+  highlightActiveNav();
   renderFeaturedAnimals();
   startHeroRotation();
   bindPrototypeActions();
@@ -28,6 +29,28 @@ function mountBackHomeLink() {
   const label = typeof t === 'function' ? t('behavior.backHome') : 'Strona główna';
   bar.innerHTML = `<div class="container"><a class="section-link" href="index.html">← ${label}</a></div>`;
 }
+
+/**
+ * Automatically highlights the active navigation link based on the current page
+ */
+function highlightActiveNav() {
+  const currentFile = window.location.pathname.split('/').pop() || 'index.html';
+
+  document.querySelectorAll('.main-nav__link').forEach((link) => {
+    const href = link.getAttribute('href') || '';
+    const isActive =
+      href === currentFile ||
+      (href === 'adopt.html' && (currentFile === 'animal.html' || currentFile === 'application.html'));
+
+    link.classList.toggle('main-nav__link--active', isActive);
+    if (isActive) {
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+}
+
 /**
  * Randomly rotates each pet card's photo (0..3) at independent intervals
  */
