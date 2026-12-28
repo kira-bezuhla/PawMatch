@@ -1,16 +1,37 @@
 // Entry point and shared prototype interactions for PawMatch
 document.addEventListener('DOMContentLoaded', () => {
   renderFeaturedAnimals();
+  startHeroRotation();
   bindPrototypeActions();
-  window.addEventListener('langchange', renderFeaturedAnimals);
+  mountBackHomeLink();
+  window.addEventListener('langchange', () => {
+    renderFeaturedAnimals();
+    mountBackHomeLink();
+  });
 });
 
 /**
+ * Adds a consistent "Back to home" link at the top of subpages
+ */
+function mountBackHomeLink() {
+  const page = document.querySelector('main.page');
+  // Skip home page and behavior page (which already renders its own back link)
+  if (!page || page.id === 'behavior-page') return;
+
+  let bar = document.getElementById('back-home-bar');
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.id = 'back-home-bar';
+    bar.className = 'back-home-bar';
+    page.parentNode.insertBefore(bar, page);
+  }
+  const label = typeof t === 'function' ? t('behavior.backHome') : 'Strona główna';
+  bar.innerHTML = `<div class="container"><a class="section-link" href="index.html">← ${label}</a></div>`;
+}
+/**
  * Randomly rotates each pet card's photo (0..3) at independent intervals
  */
-/**
- * Randomly rotates each pet card's photo (0..3) at independent, calm intervals without flashing
- */
+
 function startPhotoRotation(container) {
   if (!container) return;
 
@@ -48,6 +69,40 @@ function startPhotoRotation(container) {
     // Staggered start (5–15 s)
     scheduleNext(5000 + Math.random() * 10000);
   });
+}
+
+/**
+ * Rotates Hero shelter photographs every 10 seconds without flashing
+ */
+function startHeroRotation() {
+  const heroImg = document.querySelector('.hero__img');
+  if (!heroImg) return;
+
+  const slides = [
+    { src: 'assets/images/shelter-hero-0.jpeg', alt: 'Pracownicy i wolontariusze ze zwierzakami w schronisku PawMatch' },
+    { src: 'assets/images/shelter-hero-1.jpeg', alt: 'Psy bawiące się razem na zielonym wybiegu w schronisku' },
+    { src: 'assets/images/shelter-hero-2.jpeg', alt: 'Dziewczynka bawiąca się z kotkami w kociarni schroniska' },
+    { src: 'assets/images/shelter-hero-3.jpeg', alt: 'Pora karmienia psów na wybiegu w schronisku' },
+    { src: 'assets/images/shelter-hero-4.jpeg', alt: 'Opiekunowie z psami i kotem na ławce w schronisku' }
+  ];
+
+  let index = 0;
+
+  setInterval(() => {
+    // Pause while user hovers over the Hero photo
+    if (heroImg.matches(':hover')) return;
+
+    index = (index + 1) % slides.length;
+    const next = slides[index];
+
+    // Preload in memory so the swap is instant (zero flash); skips missing files silently
+    const loader = new Image();
+    loader.onload = () => {
+      heroImg.src = next.src;
+      heroImg.alt = next.alt;
+    };
+    loader.src = next.src;
+  }, 10000);
 }
 
 /**

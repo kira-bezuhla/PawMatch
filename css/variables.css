@@ -14,6 +14,10 @@
   --color-danger-dark: #dc2626;
   --color-danger-soft: #fee2e2;
 
+  /* Info panels */
+  --color-info-soft: #eff5ff;
+  --color-info-border: #c4d9fc;
+
   /* Neutrals and surfaces */
   --color-bg-page: #ffffff;
   --color-bg-surface: #f8f9fa;
@@ -31,7 +35,7 @@
   --card-mint-text: #15803d;
 
   /* Typography */
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-size-xs: 0.75rem;
   --font-size-sm: 0.875rem;
   --font-size-base: 1rem;
@@ -50,7 +54,8 @@
   --shadow-card-hover: 0 8px 20px rgba(0, 0, 0, 0.08);
   --transition-fast: 0.18s ease;
 }
-:root {
-  --color-info-soft: #eff5ff;
-  --color-info-border: #c4d9fc;
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }

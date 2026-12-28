@@ -67,10 +67,16 @@
 }
 
 .logo__mark {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 5px solid var(--color-hero-circle-bright);
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  background-image: url('../assets/images/logo.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  flex-shrink: 0;
+  border-radius: 0;
+  background-color: transparent;
 }
 
 .logo__text strong {
@@ -1587,4 +1593,24 @@ a.contact-card:hover {
 
 .animal-card:hover {
   transform: translateY(-2px);
+}
+
+.back-home-bar {
+  padding-top: 16px;
+}
+
+/* Wider header container & more readable navigation */
+.site-header__inner {
+  max-width: 1380px;
+  gap: 24px;
+}
+
+.main-nav__list {
+  gap: 20px;
+}
+
+.main-nav__link {
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
 }
