@@ -15,17 +15,20 @@ PawMatch/
 ├── application.html    # Adoption application, review and confirmation
 ├── match.html          # Match questionnaire and ranked compatibility results
 ├── behavior.html       # Behavioral consultation form and outcome screens
+├── donate.html         # Donations (bank transfer, ZBP QR code, 1.5% tax)
+├── contact.html        # Contact details, opening hours, message form and map
 ├── css/
 │   ├── reset.css       # Browser default style reset
 │   ├── variables.css   # Global design tokens
 │   └── style.css       # Shared components, page layouts and responsive styles
 ├── js/
+    ├── i18n.js         # Client-side PL/EN translations and language switcher
 │   ├── data.js         # Animal dataset, profile details, routes and shared questions
 │   ├── main.js         # Featured animal rendering and shared placeholder handlers
 │   └── flows.js        # Catalog, profiles, Match, forms and exception handling
 └── assets/
     ├── icons/          # Reserved for SVG icons and UI graphics
-    └── images/         # Reserved for pet photos and other static images
+    └── images/         # Brand logo/favicon, shelter hero photos (.jpeg) and pet photos (.webp)
 ```
 
 ---
@@ -33,22 +36,22 @@ PawMatch/
 ## Pages & User Flows
 
 ### `index.html` — Home Page
-- Emergency hotline, navigation, hero banner and featured animal cards.
+- Emergency hotline, navigation with PL/EN switcher, hero banner with rotating shelter photography and quick actions.
 - Direct links to the adoption catalog and Match questionnaire.
-- Quick actions include behavioral consultation.
-- Featured animals link to their individual profiles.
+- Horizontal animal carousel displaying all animals with prev/next controls, photo rotation and links to individual profiles.
+- Quick actions include behavioral consultation, donations, nearby shelters info and volunteering placeholder.
 
 ### `adopt.html` — Adoption Catalog
 - Search by animal name and display the current result count.
 - Pill-shaped filters for species (Pies, Kot, Inne), breed, age group, gender, size and activity.
 - Breed options depend on the selected species. Multiple choices within one group use OR; different groups use AND.
-- Clear filters, empty-result handling and responsive animal cards (four columns on large screens).
+- Clear filters, empty-result handling, photo rotation and responsive animal cards (four columns on large screens).
 - Animal banners and profile buttons link to the shared profile page.
 
 ### `animal.html` — Animal Profile
 - Loads an animal using its ID in the URL, e.g. `animal.html?animal=burek`.
 - Displays breed, age, gender, size, shelter stay, health status tags and description.
-- Interactive placeholder gallery with four activity tiles.
+- Interactive four-photo gallery.
 - Characteristic meters for energy, attitude towards children, other animals and health.
 - Links to the adoption application and behavioral consultation (with animal details prefilled).
 - Returns to the catalog or Match results depending on the entry path; handles unknown animal IDs.
